@@ -59,6 +59,9 @@ $_tabs = coreactivity_view_dialog_tabs();
     </div>
     <?php
 
+    /**
+     * Fires inside the markup for the Logs panel dialogs.
+     */
     do_action( 'coreactivity_dialog_logs' );
 
     ?>

@@ -116,6 +116,8 @@ class Settings extends BaseSettings {
 							'name'     => '',
 							'class'    => '',
 							'settings' => array(
+								$this->i( 'settings', 'rest_api_log_body', __( 'Log API request BODY', 'coreactivity' ), __( 'This can contain sensitive or privacy related information, and it is not logged by default.', 'coreactivity' ), Type::BOOLEAN ),
+								$this->i( 'settings', 'rest_api_log_query_params', __( 'Log API request Query', 'coreactivity' ), __( 'This may contain sensitive or privacy related information, and it is logged by default as it useful as a security related data.', 'coreactivity' ), Type::BOOLEAN ),
 								$this->i( 'settings', 'rest_api_skip_own_server_read', __( 'Skip read logging for server requests', 'coreactivity' ), __( 'If read requests for REST-API are coming from the website own server, the plugin will skip logging those requests.', 'coreactivity' ), Type::BOOLEAN ),
 							),
 						),

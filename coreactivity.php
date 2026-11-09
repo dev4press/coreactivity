@@ -40,7 +40,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const COREACTIVITY_VERSION = '3.0';
+const COREACTIVITY_VERSION = '3.2';
 const COREACTIVITY_FILE    = __FILE__;
 
 $coreactivity_dirname_basic = dirname( COREACTIVITY_FILE ) . '/';
@@ -60,10 +60,10 @@ require_once COREACTIVITY_PATH . 'core/functions.php';
 coreactivity();
 coreactivity_settings();
 
-if ( WordPress::instance()->is_admin() ) {
+if ( WordPress::i()->is_admin() ) {
 	coreactivity_admin();
 }
 
-if ( WordPress::instance()->is_ajax() ) {
+if ( WordPress::i()->is_ajax() ) {
 	coreactivity_ajax();
 }

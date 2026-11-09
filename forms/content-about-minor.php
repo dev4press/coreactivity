@@ -11,6 +11,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 <div class="d4p-about-minor">
     <h3><?php esc_html_e( 'Maintenance and Security Releases', 'coreactivity' ); ?></h3>
     <p>
+        <strong><?php esc_html_e( 'Version', 'coreactivity' ); ?> <span>3.2</span></strong> &minus;
+        Dev4Press Library Updated. Third party libraries updated. Various fixes.
+    </p>
+    <p>
         <strong><?php esc_html_e( 'Version', 'coreactivity' ); ?> <span>3.1.1</span></strong> &minus;
         Various small improvements.
     </p>

@@ -54,6 +54,11 @@ function coreactivity_print_array( $input ) : string {
 }
 
 function coreactivity_view_dialog_tabs() : array {
+	/**
+	 * Filters the tabs in the log entry dialog.
+	 *
+	 * @param array $tabs Tab definitions keyed by slug, each with a label and icon.
+	 */
 	return apply_filters( 'coreactivity_log_dialog_tabs', array(
 		'info'     => array(
 			'label' => __( 'Data', 'coreactivity' ),

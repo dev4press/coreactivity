@@ -45,6 +45,9 @@ class Plugin extends Core {
 	}
 
 	public function run() {
+		/**
+		 * Fires when CoreActivity starts loading its settings.
+		 */
 		do_action( 'coreactivity_load_settings' );
 
 		LogActivity::i();
@@ -53,6 +56,9 @@ class Plugin extends Core {
 		LogCore::i();
 		LogUsers::i();
 
+		/**
+		 * Fires after settings and core services are initialized and before notifications are initialized.
+		 */
 		do_action( 'coreactivity_plugin_core_ready' );
 
 		Notifications::i();
@@ -66,6 +72,9 @@ class Plugin extends Core {
 	}
 
 	public function after_setup_theme() : void {
+		/**
+		 * Fires during after_setup_theme before CoreActivity initializes its scheduled jobs.
+		 */
 		do_action( 'coreactivity_prepare' );
 
 		Jobs::i();
@@ -85,6 +94,9 @@ class Plugin extends Core {
 	}
 
 	public function init() {
+		/**
+		 * Fires from WordPress init at priority 100.
+		 */
 		do_action( 'coreactivity_init' );
 	}
 

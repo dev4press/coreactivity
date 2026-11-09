@@ -125,7 +125,7 @@ class AJAX {
 				ob_end_clean();
 
 				if ( ! empty( $output ) ) {
-					$output = DB::i()->get_last_log_id() . '.' . $output;
+					$output = $_grid->last_delivered_id() . '.' . $output;
 				}
 			}
 		}

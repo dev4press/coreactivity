@@ -53,6 +53,12 @@ class Users {
 	public function user_row_actions( $actions, $user_object ) {
 		$actions['log'] = "<a class='coreactivity-log' href='" . coreactivity_admin()->panel_url( 'logs', '', 'view=user_id&filter-user_id=' . $user_object->ID ) . "'>" . __( 'Log', 'coreactivity' ) . '</a>';
 
+		/**
+		 * Filters the row action links in the Users list.
+		 *
+		 * @param array $actions Action links keyed by action name.
+		 * @param \WP_User $user_object The listed user.
+		 */
 		return apply_filters( 'coreactivity_users_panel_row_actions', $actions, $user_object );
 	}
 
@@ -61,6 +67,11 @@ class Users {
 		$columns['coreactivity_activity'] = __( 'Last Active', 'coreactivity' );
 		$columns['coreactivity_login']    = __( 'Last Login', 'coreactivity' );
 
+		/**
+		 * Filters the columns in the Users list.
+		 *
+		 * @param array $columns Column labels keyed by column name.
+		 */
 		return apply_filters( 'coreactivity_users_panel_columns', $columns );
 	}
 
@@ -93,6 +104,12 @@ class Users {
 					return gmdate( 'Y.m.d', $timestamp ) . '<br/>@ ' . gmdate( 'H:i:s', $timestamp );
 				}
 			default:
+				/**
+				 * Filters the cell content for a Users list column without a built-in CoreActivity renderer. The suffix is the column name.
+				 *
+				 * @param string $value The cell content.
+				 * @param int $user_id The listed user ID.
+				 */
 				$value = apply_filters( 'coreactivity_users_panel_value_column_' . $column, $value, $user_id );
 				break;
 		}
@@ -108,6 +125,11 @@ class Users {
 			$args['meta_key'] = $meta;
 		}
 
+		/**
+		 * Filters the Users list query arguments after CoreActivity maps activity sorting to user metadata.
+		 *
+		 * @param array $args Arguments for the user query.
+		 */
 		return apply_filters( 'coreactivity_users_panel_query_args', $args );
 	}
 
@@ -115,6 +137,11 @@ class Users {
 		$columns['coreactivity_activity'] = 'coreactivity_activity';
 		$columns['coreactivity_login']    = 'coreactivity_login';
 
+		/**
+		 * Filters the sortable columns in the Users list.
+		 *
+		 * @param array $columns Sort definitions keyed by column name.
+		 */
 		return apply_filters( 'coreactivity_users_panel_sortable_columns', $columns );
 	}
 }

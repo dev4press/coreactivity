@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     $options = Settings::instance();
     $groups  = $options->tools_cleanup();
 
-    Render::instance( 'coreactivity', panel()->a()->plugin_prefix )->prepare( 'tools-cleanup', $groups )->render();
+    Render::i( 'coreactivity', panel()->a()->plugin_prefix )->prepare( 'tools-cleanup', $groups )->render();
 
     ?>
 </div>

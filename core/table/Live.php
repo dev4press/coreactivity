@@ -35,13 +35,9 @@ class Live extends Logs {
 			'min_id'              => Sanitize::absint( $this->_request_args['min_id'] ),
 		);
 
-		if ( ! in_array( $this->_request_args['orderby'], $this->_sanitize_orderby_fields ) ) {
-			$this->_request_args['orderby'] = 'l.log_id';
-		}
-
-		if ( ! in_array( $this->_request_args['order'], array( 'ASC', 'DESC' ) ) ) {
-			$this->_request_args['order'] = 'DESC';
-		}
+		$this->_request_args['orderby'] = 'l.log_id';
+		$this->_request_args['order'] = 'ASC';
+		$this->_request_args['paged'] = 1;
 
 		$this->prepare_the_view();
 	}
@@ -54,8 +50,13 @@ class Live extends Logs {
 
 	public function display() {
 		if ( $this->has_items() ) {
+			$this->items = array_reverse( $this->items, true );
 			$this->display_rows_or_placeholder();
 		}
+	}
+
+	public function last_delivered_id() : int {
+		return empty( $this->items ) ? 0 : max( array_map( 'absint', array_keys( $this->items ) ) );
 	}
 
 	protected function _admin() {

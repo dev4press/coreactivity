@@ -132,11 +132,11 @@ class Core {
 		$event = Activity::i()->get_event_by_id( $event_id );
 
 		/**
-		 * Main control filter controlling if the event logging will proceed or not. Only hook to this filter if you want to control the logging process.
+		 * Filters whether to skip an event before its data is prepared for storage.
 		 *
 		 * @param bool   $skip     return TRUE to skip logging of the event
 		 * @param int    $event_id ID of the event that will be logged
-		 * @param object $event    event object with all the event information
+		 * @param \stdClass|null $event The registered event, if found.
 		 * @param array  $data     main data array to log about the event
 		 * @param array  $meta     additional data array to log about the event
 		 *
@@ -201,7 +201,7 @@ class Core {
 			do_action( 'coreactivity_event_logged', $id, $data, $meta, $event );
 
 			/**
-			 * Action fired after the event has been logged successfully.
+			 * Fires after a log entry is stored. The suffix combines the component and event codes.
 			 *
 			 * @param int    $log_id ID of the log entry
 			 * @param array  $data   main data array
@@ -262,7 +262,7 @@ class Core {
 		if ( coreactivity_settings()->get( 'log_if_available_referer' ) ) {
 			$referer = wp_get_referer();
 
-			return $referer === false ? '' : $referer;
+			return $referer === false ? '' : explode( '?', $referer, 2 )[0];
 		}
 
 		return '';

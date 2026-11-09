@@ -1,0 +1,26 @@
+{
+  "name": "coreactivity",
+  "version": "3.2.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "i18n:pot": "npm run build && wp i18n make-pot . coreactivity.pot --include=coreactivity.php,core,forms,src,build --exclude=vendor,node_modules,tests --domain=coreactivity",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint \"src/**/*.js\"",
+    "lint:css": "stylelint \"src/**/*.scss\"",
+    "lint:css:fix": "stylelint \"src/**/*.scss\" --fix",
+    "build": "wp-scripts build",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^37.3.0",
+    "@wordpress/stylelint-config": "^27.3.0",
+    "eslint": "^10.17.0",
+    "stylelint": "^17.16.0",
+    "stylelint-config-standard-scss": "^17.0.0",
+    "stylelint-scss": "^7.5.0"
+  }
+}

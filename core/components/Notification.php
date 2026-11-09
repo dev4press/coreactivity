@@ -50,7 +50,7 @@ class Notification extends Component {
 		 * All supported notification types are keys of the array returned by the following call:
 		 * `\Dev4Press\v56\Core\Mailer\Detection::i()->get_supported_types()`
 		 *
-		 * @param array $notifications name of the post types not to log, by default is empty array.
+		 * @param array $notifications Notification type identifiers to exclude from logging.
 		 *
 		 * @return array array with names of notifications not to log, based on the function mentioned in the description.
 		 */

@@ -1,0 +1,43 @@
+<!-- post-title: coreactivity_registered_object_types -->
+
+<!-- wp:gdkob/source {"type":"filter","show_code_line":false,"hide_arguments":false,"arguments_show":true,"returns_show":true,"hide_default":true} -->
+<div class="wp-block-gdkob-source gdkob-source gdkob-source-filter"><div class="gdkob-source-inner"><div class="_definition"><h5 class="_title">Definition</h5><div class="_format"><span class="_prefix">apply_filters( </span><span class="_wrapper">&quot;</span><span class="_name">coreactivity_registered_object_types</span><span class="_wrapper">&quot;</span><span class="_divider">, </span><span class="_attributes">$value</span><span class="_suffix"> );</span></div></div><div class="_arguments"><h5 class="_title">Arguments</h5><div class="_header"><div class="_inner"><div class="_element _el-argument">Name</div><div class="_element _el-type">Type</div><div class="_element _el-description">Description</div></div></div><div class="_the-list">
+<!-- wp:gdkob/argument {"hide_default":true} -->
+<div class="wp-block-gdkob-argument gdkob-source-argument"><div class="_inner"><div class="_element _el-argument">$value</div><div class="_element _el-type">mixed</div><div class="_element _el-description">Filtered value passed to the callback.</div></div></div>
+<!-- /wp:gdkob/argument -->
+</div></div><div class="_returns"><h5 class="_title">Returns</h5><div class="_result">Return the filtered value.</div></div></div></div>
+<!-- /wp:gdkob/source -->
+
+<!-- wp:paragraph -->
+<p>Filters a value in init() in core/log/Activity.php. This hook is called at line 136 in the current plugin source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The definition uses $value as a shorthand for the literal supplied in the source call below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The call in the plugin source shows the argument order and the value supplied at this point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>apply_filters( &#x27;coreactivity_registered_object_types&#x27;, array(
+			&#x27;post&#x27;         =&gt; __( &#x27;Post&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;post-meta&#x27;    =&gt; __( &#x27;Post Meta&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;attachment&#x27;   =&gt; __( &#x27;Attachment&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;term&#x27;         =&gt; __( &#x27;Term&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;term-meta&#x27;    =&gt; __( &#x27;Term Meta&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;comment&#x27;      =&gt; __( &#x27;Comment&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;comment-meta&#x27; =&gt; __( &#x27;Comment Meta&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;user&#x27;         =&gt; __( &#x27;User&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;user-meta&#x27;    =&gt; __( &#x27;User Meta&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;plugin&#x27;       =&gt; __( &#x27;Plugin&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;theme&#x27;        =&gt; __( &#x27;Theme&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;cron&#x27;         =&gt; __( &#x27;Cron&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;option&#x27;       =&gt; __( &#x27;Option&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;sitemeta&#x27;     =&gt; __( &#x27;Site Meta&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;transient&#x27;    =&gt; __( &#x27;Transient&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;notification&#x27; =&gt; __( &#x27;Notification&#x27;, &#x27;coreactivity&#x27; ),
+			&#x27;route&#x27;        =&gt; __( &#x27;REST Route&#x27;, &#x27;coreactivity&#x27; ),
+		) );</code></pre>
+<!-- /wp:code -->

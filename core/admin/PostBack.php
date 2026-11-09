@@ -23,6 +23,12 @@ class PostBack extends BasePostBack {
 			coreactivity_wizard()->panel_postback();
 		}
 
+		/**
+		 * Fires after the built-in admin POST handlers return.
+		 *
+		 * @param string $page The current admin page slug.
+		 * @param Plugin $admin The CoreActivity admin controller.
+		 */
 		do_action( 'coreactivity_admin_postback_handler', $this->p(), $this->a() );
 	}
 

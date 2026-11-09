@@ -49,10 +49,20 @@ class WhoIs {
 			if ( $f ) {
 				fputs( $f, $ip . PHP_EOL );
 
-				stream_set_blocking( $f, 0 );
+				stream_set_blocking( $f, true );
+				stream_set_timeout( $f, 5 );
+				$deadline = microtime( true ) + 10;
+				$max_size = 1024 * 1024;
 
-				while ( ! feof( $f ) ) {
-					$result .= fread( $f, 128 );
+				while ( ! feof( $f ) && strlen( $result ) < $max_size && microtime( true ) < $deadline ) {
+					$remaining = max( 1, (int) ceil( $deadline - microtime( true ) ) );
+					stream_set_timeout( $f, min( 5, $remaining ) );
+					$chunk = fread( $f, min( 8192, $max_size - strlen( $result ) ) );
+					$status = stream_get_meta_data( $f );
+					if ( $chunk === false || $chunk === '' || $status['timed_out'] ) {
+						break;
+					}
+					$result .= $chunk;
 				}
 
 				fclose( $f );

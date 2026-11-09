@@ -46,12 +46,26 @@ class Metas {
 	public function added_meta( $mid, $object_id, $meta_key, $meta_value ) {
 		$scope = $this->get_scope( 6 );
 
+		/**
+		 * Fires after metadata is added. The suffix is the metadata scope, such as post, comment, term, or user.
+		 *
+		 * @param int $object_id The ID of the object that owns the metadata.
+		 * @param string $meta_key The metadata key.
+		 * @param mixed $meta_value The metadata value involved in the change.
+		 */
 		do_action( 'coreactivity_metas_added_' . $scope, $object_id, $meta_key, $meta_value );
 	}
 
 	public function deleted_meta( $meta_ids, $object_id, $meta_key, $meta_value ) {
 		$scope = $this->get_scope( 8 );
 
+		/**
+		 * Fires after metadata is deleted. The suffix is the metadata scope, such as post, comment, term, or user.
+		 *
+		 * @param int $object_id The ID of the object that owns the metadata.
+		 * @param string $meta_key The metadata key.
+		 * @param mixed $meta_value The metadata value involved in the change.
+		 */
 		do_action( 'coreactivity_metas_deleted_' . $scope, $object_id, $meta_key, $meta_value );
 	}
 
@@ -66,6 +80,14 @@ class Metas {
 
 		$old = $this->previous[ $scope ][ $meta_id ] ?? '';
 
+		/**
+		 * Fires after metadata is updated. The suffix is the metadata scope, such as post, comment, term, or user.
+		 *
+		 * @param int $object_id The ID of the object that owns the metadata.
+		 * @param string $meta_key The metadata key.
+		 * @param mixed $meta_value The metadata value involved in the change.
+		 * @param mixed $old The value read before the update, or an empty string if unavailable.
+		 */
 		do_action( 'coreactivity_metas_updated_' . $scope, $object_id, $meta_key, $meta_value, $old );
 	}
 }

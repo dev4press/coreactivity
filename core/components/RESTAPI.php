@@ -19,9 +19,7 @@ class RESTAPI extends Component {
 	protected $object_type = 'route';
 	protected $icon = 'ui-target';
 
-	protected array $settings = array(
-		'skip_own_server_read',
-	);
+	protected array $settings = array();
 
 	private array $actions = array(
 		'HEAD'    => 'read',
@@ -37,6 +35,8 @@ class RESTAPI extends Component {
 		parent::__construct();
 
 		$this->settings['skip_own_server_read'] = coreactivity_settings()->get( 'rest_api_skip_own_server_read' );
+		$this->settings['log_body']             = coreactivity_settings()->get( 'rest_api_log_body' );
+		$this->settings['log_query_params']     = coreactivity_settings()->get( 'rest_api_log_query_params' );
 	}
 
 	public function tracking() {
@@ -91,11 +91,17 @@ class RESTAPI extends Component {
 		$rest = array(
 			'method' => $request->get_method(),
 			'action' => $this->actions[ $request->get_method() ] ?? 'unknown',
-			'query'  => $request->get_query_params(),
-			'body'   => $request->get_body_params(),
 			'status' => $response->get_status(),
-			'code'   => is_array($data) ? ($data['code'] ?? '') : '',
+			'code'   => is_array( $data ) ? ( $data['code'] ?? '' ) : '',
 		);
+
+		if ( $this->settings['log_body'] ) {
+			$rest['body'] = $request->get_body_params();
+		}
+
+		if ( $this->settings['log_query_params'] ) {
+			$rest['query'] = $request->get_query_params();
+		}
 
 		if ( $rest['status'] == 404 ) {
 			$this->_log( 'rest-route-unknown', $request->get_route(), $rest );
@@ -131,10 +137,17 @@ class RESTAPI extends Component {
 
 	private function _log( $event, $route, $rest ) {
 		if ( $this->is_active( $event ) ) {
-			$this->log( $event, array(
+			$data = array(
 				'object_type' => $this->object_type,
 				'object_name' => $route,
-			), $rest );
+			);
+
+			if ( ! $this->settings['log_query_params'] ) {
+				$request = Core::i()->get( 'request' );
+				$data['request'] = explode( '?', $request, 2 )[0];
+			}
+
+			$this->log( $event, $data, $rest );
 		}
 	}
 }

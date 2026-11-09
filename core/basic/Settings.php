@@ -103,6 +103,8 @@ class Settings extends BaseSettings {
 				'js\.map$',
 				'css\.map$',
 			),
+			'rest_api_log_body'                       => false,
+			'rest_api_log_query_params'               => true,
 			'rest_api_skip_own_server_read'           => true,
 		),
 		'notifications' => array(

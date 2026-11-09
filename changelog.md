@@ -2,10 +2,12 @@
 
 ## Changelog
 
-### Version: 3.2 / november 16, 2026
+### Version: 3.2 / december 17, 2026
 
 * **new** plugin tested with `WordPress` up to 7.2
 * **new** updated plugin system requirements
+* **new** settings to control REST API requests logging
+* **new** reorganized CSS/JS files and build process
 * **edit** improve failed login passwords, authentication cookies, and signup keys
 * **edit** GeoIP Library 3.4.0
 * **edit** Device Detector Library 6.5.2

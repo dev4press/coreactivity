@@ -111,6 +111,13 @@ class DB extends BaseDB {
 		if ( $result !== false ) {
 			$id = $this->get_insert_id();
 
+			foreach ( $meta as &$value ) {
+				if ( is_string( $value ) && is_serialized( $value, false ) ) {
+					$value = maybe_serialize( $value );
+				}
+			}
+			unset( $value );
+
 			$this->insert_meta_data( $this->logmeta, 'log_id', $id, $meta, true );
 
 			return $id;
@@ -239,7 +246,7 @@ class DB extends BaseDB {
 			foreach ( $meta as $item ) {
 				$id = absint( $item->log_id );
 
-				$entries[ $id ]['meta'][ $item->meta_key ] = maybe_unserialize( $item->meta_value );
+				$entries[ $id ]['meta'][ $item->meta_key ] = Helper::decode_log_meta( $item->meta_value );
 			}
 		}
 

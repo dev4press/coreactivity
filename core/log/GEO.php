@@ -1080,7 +1080,9 @@ class GEO {
 		$location = $this->locate( $ip );
 
 		if ( $location instanceof Location ) {
-			return $location->flag();
+			$url = $location->flag();
+
+			return str_replace( 'resources/vendor/flags', 'resources/dist/flags', $url );
 		}
 
 		return '';
@@ -1090,7 +1092,9 @@ class GEO {
 		$continent = $this->continent( $code );
 		$location  = $this->country( $code ) . ( empty( $continent ) ? '' : ' (' . $continent . ')' );
 
-		return Misc::flag_from_country_code( $code, $location, strtolower( $code ) !== 'xx' ? 'active' : 'private' );
+		$url = Misc::flag_from_country_code( $code, $location, strtolower( $code ) !== 'xx' ? 'active' : 'private' );
+
+		return str_replace( 'resources/vendor/flags', 'resources/dist/flags', $url );
 	}
 
 	public function country( string $code ) : string {
