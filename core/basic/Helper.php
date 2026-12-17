@@ -9,6 +9,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 class Helper {
+	public static function decode_log_meta( $value ) {
+		if ( is_string( $value ) && is_serialized( $value ) ) {
+			$serialized = trim( $value );
+
+			if ( preg_match( '/(?:^|[;{}])E:[0-9]+:"/', $serialized ) ) {
+				return $value;
+			}
+
+			return @unserialize( $serialized, array( 'allowed_classes' => false ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.serialize_unserialize
+		}
+
+		return $value;
+	}
+
 	public static function get_term_ids_from_taxonomy_term_ids( array $tt_ids ) : array {
 		if ( empty( $tt_ids ) ) {
 			return array();

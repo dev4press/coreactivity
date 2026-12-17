@@ -3,6 +3,7 @@
 namespace Dev4Press\Plugin\CoreActivity\Table;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
+use Dev4Press\Plugin\CoreActivity\Basic\Helper;
 use Dev4Press\Plugin\CoreActivity\Basic\Render;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
 use Dev4Press\Plugin\CoreActivity\Log\Core;
@@ -10,13 +11,13 @@ use Dev4Press\Plugin\CoreActivity\Log\Device;
 use Dev4Press\Plugin\CoreActivity\Log\Display;
 use Dev4Press\Plugin\CoreActivity\Log\GEO;
 use Dev4Press\Plugin\CoreActivity\Log\Users;
-use Dev4Press\v55\Core\Helpers\IP;
-use Dev4Press\v55\Core\Plugins\DBLite;
-use Dev4Press\v55\Core\Quick\Sanitize;
-use Dev4Press\v55\Core\UI\Elements;
-use Dev4Press\v55\WordPress\Admin\Table;
+use Dev4Press\v56\Core\Helpers\IP;
+use Dev4Press\v56\Core\Plugins\DBLite;
+use Dev4Press\v56\Core\Quick\Sanitize;
+use Dev4Press\v56\Core\UI\Elements;
+use Dev4Press\v56\WordPress\Admin\Table;
 use WP_Site;
-use function Dev4Press\v55\Functions\panel;
+use function Dev4Press\v56\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -35,6 +36,8 @@ class Logs extends Table {
     public $_server_ip = '';
 
     protected $_is_live_instance = false;
+    // The initial table and live polling must share a snapshot boundary.
+    protected ?int $_live_start_id = null;
     protected $_display_blog_column_linked;
     protected $_display_columns_simplified;
     protected $_display_ip_country_flag;
@@ -103,6 +106,12 @@ class Logs extends Table {
         }
 
         if ( $this->_display_meta_column ) {
+            /**
+             * Filters the metadata keys available to the log table, grouped by component and event.
+             *
+             * @param array $keys Metadata key lists indexed by component and event.
+             * @param Logs $table The log table instance.
+             */
             $this->_meta_column = apply_filters( 'coreactivity_logs_meta_column_keys', array(), $this );
         }
 
@@ -138,9 +147,19 @@ class Logs extends Table {
             Users::i()->update_last_user_log_visit();
         }
 
+        /**
+         * Fires before the table prepares its rows. The default hook prefix is coreactivity.
+         *
+         * @param Logs $table The log table instance.
+         */
         do_action( $this->_filter_key . '_prepare_items_start', $this );
 
         $this->prepare_column_headers();
+
+        if ( ! $this->_is_live_instance ) {
+            // Capture the boundary before querying so events arriving during rendering are picked up by polling.
+            $this->_live_start_id = DB::i()->get_last_log_id();
+        }
 
         $sql = $this->prepare_query_arguments();
 
@@ -179,7 +198,32 @@ class Logs extends Table {
             GEO::i()->bulk( $this->_items_ips );
         }
 
+        /**
+         * Fires after the table prepares its rows. The default hook prefix is coreactivity.
+         *
+         * @param Logs $table The log table instance.
+         */
         do_action( $this->_filter_key . '_prepare_items_finish', $this );
+    }
+
+    protected function query_metas( string $table, string $index, ?string $column = null ) {
+        $column = $column ?? $index;
+        $ids = $this->db()->clean_ids_list( wp_list_pluck( $this->items, $index ) );
+
+        if ( ! empty( $ids ) ) {
+            $ins = $this->db()->prepare_in_list( $ids, '%d' );
+            $raw = $this->db()->get_results( "SELECT * FROM $table WHERE $column IN ($ins)" );
+
+            foreach ( $raw as $row ) {
+                $id = absint( $row->$column );
+
+                if ( ! isset( $this->items[ $id ]->meta ) ) {
+                    $this->items[ $id ]->meta = array();
+                }
+
+                $this->items[ $id ]->meta[ $row->meta_key ] = Helper::decode_log_meta( $row->meta_value );
+            }
+        }
     }
 
     public function get_columns() : array {
@@ -233,6 +277,12 @@ class Logs extends Table {
             unset( $columns['component'] );
         }
 
+        /**
+         * Filters the visible column definitions. The default hook prefix is coreactivity.
+         *
+         * @param array $columns Column labels keyed by column name.
+         * @param Logs $table The log table instance.
+         */
         return apply_filters( $this->_filter_key . '_logs_columns', $columns, $this );
     }
 
@@ -253,8 +303,10 @@ class Logs extends Table {
                 'limit'    => $this->_limit_lock,
                 'filter'   => $this->_filter_key,
                 'settings' => array(),
-                'id'       => DB::i()->get_last_log_id(),
-                'nonce'    => wp_create_nonce( 'coreactivity-live-update' ),
+                // Start after the same snapshot used by the initial table query.
+                'id'       => $this->_live_start_id ?? 0,
+                'scope'    => is_multisite() && is_network_admin() ? 'network' : 'site',
+                'nonce'    => wp_create_nonce( 'coreactivity-live-update-' . ( is_multisite() && is_network_admin() ? 'network' : 'site' ) ),
                 'page'     => isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification
         );
 
@@ -366,6 +418,12 @@ class Logs extends Table {
             }
         }
 
+        /**
+         * Filters the selected query filters. The default hook prefix is coreactivity.
+         *
+         * @param array $selection The current log query selection.
+         * @param Logs $table The log table instance.
+         */
         return apply_filters( $this->_filter_key . '_logs_selection', $sel, $this );
     }
 
@@ -384,6 +442,11 @@ class Logs extends Table {
                 ),
                 'where'  => array(),
         );
+
+        if ( $this->_live_start_id !== null ) {
+            // Leave newer entries for live polling, avoiding gaps or duplicates during the initial render.
+            $sql['where'][] = $this->db()->prepare( 'l.`log_id` <= %d', $this->_live_start_id );
+        }
 
         if ( ! empty( $sel['blog_id'] ) && $sel['blog_id'] > 0 ) {
             $sql['where'][] = $this->db()->prepare( 'l.`blog_id` = %d', $sel['blog_id'] );
@@ -438,9 +501,16 @@ class Logs extends Table {
         }
 
         if ( ! empty( $sel['search'] ) ) {
-            $sql['where'][] = $this->_get_search_where( array( 'e.`component`', 'e.`ip`', 'e.`event`, l.`request`, l.`object_name`' ), $sel['search'] );
+            // Each search field needs its own LIKE expression and the IP belongs to the logs table.
+            $sql['where'][] = $this->_get_search_where( array( 'e.`component`', 'l.`ip`', 'e.`event`', 'l.`request`', 'l.`object_name`' ), $sel['search'] );
         }
 
+        /**
+         * Filters the SQL clauses used to retrieve log entries. The default hook prefix is coreactivity.
+         *
+         * @param array $sql Clauses passed to the log query builder.
+         * @param Logs $table The log table instance.
+         */
         return apply_filters( $this->_filter_key . '_logs_sql', $sql, $this );
     }
 
@@ -451,6 +521,12 @@ class Logs extends Table {
 
         $components = $this->i()->get_select_event_components( $this->_display_columns_simplified );
 
+        /**
+         * Filters the available component choices. The default hook prefix is coreactivity.
+         *
+         * @param array $components The component choices shown in the filter control.
+         * @param Logs $table The log table instance.
+         */
         return apply_filters( $this->_filter_key . '_select_components', $components, $this );
     }
 
@@ -463,6 +539,12 @@ class Logs extends Table {
 
         $events = $this->i()->get_select_events( $this->_display_columns_simplified, empty( $component ) ? array() : (array) $component );
 
+        /**
+         * Filters the available event choices. The default hook prefix is coreactivity.
+         *
+         * @param array $events The event choices shown in the filter control.
+         * @param Logs $table The log table instance.
+         */
         return apply_filters( $this->_filter_key . '_select_events', $events, $this );
     }
 
@@ -814,6 +896,13 @@ class Logs extends Table {
 
         $total  = count( $columns ) - count( $hidden );
         $metas  = array( 'referer', 'user_agent', 'ajax_action' );
+        /**
+         * Filters the metadata keys omitted from the expanded row. The default hook prefix is coreactivity.
+         *
+         * @param array $skip The keys to omit.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $skip   = apply_filters( $this->_filter_key . '_meta_row_skip', $this->get_meta_column_keys( $item->component, $item->event ), $item, $this );
         $skip[] = 'geo_location';
 
@@ -852,6 +941,13 @@ class Logs extends Table {
             $right = $_chunks[1] ?? array();
         }
 
+        /**
+         * Filters the optional description shown above the expanded log row details.
+         *
+         * @param string $description The description HTML.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $description = apply_filters( 'coreactivity_logs_log_item_descriptions', '', $item, $this );
 
         echo '<td colspan="' . esc_attr( $total ) . '">';
@@ -873,7 +969,25 @@ class Logs extends Table {
         $render  = isset( $item->$column_name ) ? (string) $item->$column_name : '/';
         $actions = array();
 
+        if ( $column_name === 'request' ) {
+            $render = esc_html( $render );
+        }
+
+        /**
+         * Filters the content of a column rendered by the default handler. The suffix is the column name.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_' . $column_name, $render, $item, $this );
+        /**
+         * Filters the row action links for a column rendered by the default handler. The suffix is the column name.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_' . $column_name, $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -890,7 +1004,21 @@ class Logs extends Table {
                 'popup' => '<a href="#" class="coreactivity-show-view-popup" data-log="' . $item->log_id . '">' . __( 'View', 'coreactivity' ) . '</a>',
         );
 
+        /**
+         * Filters the content of the log ID column.
+         *
+         * @param string|int $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_id', $render, $item, $this );
+        /**
+         * Filters the row action links for the log ID column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_id', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -911,7 +1039,21 @@ class Logs extends Table {
             }
         }
 
+        /**
+         * Filters the content of the site column.
+         *
+         * @param string|int $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_blog_id', $render, $item, $this );
+        /**
+         * Filters the row action links for the site column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_blog_id', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -924,7 +1066,21 @@ class Logs extends Table {
                 'view' => '<a href="' . $this->_view( 'component', 'filter-component=' . $item->component ) . '">' . __( 'Logs', 'coreactivity' ) . '</a>',
         );
 
+        /**
+         * Filters the content of the component column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_component', $render, $item, $this );
+        /**
+         * Filters the row action links for the component column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_component', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -968,7 +1124,21 @@ class Logs extends Table {
             $render .= '<i class="d4p-icon d4p-ui-user-square" title="' . esc_attr__( 'Current Request IP', 'coreactivity' ) . '"></i>';
         }
 
+        /**
+         * Filters the content of the IP address column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_ip', $render, $item, $this );
+        /**
+         * Filters the row action links for the IP address column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_ip', $actions, $item, $this );
 
         return '<div class="coreactivity-field-wrapper">' . $render . '</div>' . $this->row_actions( $actions );
@@ -1008,7 +1178,21 @@ class Logs extends Table {
 
         $render = '<div class="coreactivity-field-wrapper">' . $render . '</div>';
 
+        /**
+         * Filters the content of the user column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_user_id', $render, $item, $this );
+        /**
+         * Filters the row action links for the user column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_user_id', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1021,7 +1205,21 @@ class Logs extends Table {
                 'view' => '<a href="' . $this->_view( 'event_id', 'filter-event_id=' . $item->event_id ) . '">' . __( 'Logs', 'coreactivity' ) . '</a>',
         );
 
+        /**
+         * Filters the content of the event column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_event_id', $render, $item, $this );
+        /**
+         * Filters the row action links for the event column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_event_id', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1038,7 +1236,21 @@ class Logs extends Table {
             unset( $actions['view'] );
         }
 
+        /**
+         * Filters the content of the object type column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_object_type', $render, $item, $this );
+        /**
+         * Filters the row action links for the object type column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_object_type', $actions, $item, $this );
 
         return $this->kses( $render ) . $this->row_actions( $actions );
@@ -1055,26 +1267,44 @@ class Logs extends Table {
         }
 
         if ( ! empty( $item->object_name ) || $item->object_id != 0 ) {
-            $_args = 'filter-object_type=' . $item->object_type;
+            // Encode query values before escaping the URL for the HTML attribute.
+            $_args = array( 'filter-object_type' => $item->object_type );
 
             if ( ! empty( $item->object_name ) ) {
-                $_args .= '&filter-object_name=' . $item->object_name;
+                $_args['filter-object_name'] = $item->object_name;
             } else {
-                $_args .= '&filter-object_id=' . $item->object_id;
+                $_args['filter-object_id'] = $item->object_id;
             }
 
-            $actions['view'] = '<a href="' . $this->_view( 'object', $_args ) . '">' . __( 'Object Logs', 'coreactivity' ) . '</a>';
+            $actions['view'] = '<a href="' . esc_url( $this->_view( 'object', http_build_query( $_args, '', '&', PHP_QUERY_RFC3986 ) ) ) . '">' . __( 'Object Logs', 'coreactivity' ) . '</a>';
         }
 
-        if ( in_array( $item->object_type, array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification', 'post-meta', 'user-meta', 'term-meta', 'comment-meta' ) ) ) {
+        if ( in_array( $item->object_type, array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification', 'post-meta', 'user-meta', 'term-meta', 'comment-meta' ), true ) ) {
             if ( ! coreactivity_settings()->is_in_exception_list( $item->object_type, $item->object_name ) ) {
-                $actions['exclude'] = '<a href="' . $this->_self( 'single-action=do-not-log&object-type=' . urlencode( $item->object_type ) . '&object-name=' . urlencode( $item->object_name ), true, wp_create_nonce( 'coreactivity-do-not-log-' . $item->object_name ) ) . '">' . __( 'Do Not Log', 'coreactivity' ) . '</a>';
+                // Only users who can change the shared settings should see the exception action.
+                if ( current_user_can( is_multisite() ? 'manage_network_options' : 'manage_options' ) ) {
+                    $actions['exclude'] = '<a href="' . esc_url( $this->_self( 'single-action=do-not-log&object-type=' . urlencode( $item->object_type ) . '&object-name=' . urlencode( $item->object_name ), true, wp_create_nonce( 'coreactivity-do-not-log-' . $item->object_type . '-' . $item->object_name ) ) ) . '">' . __( 'Do Not Log', 'coreactivity' ) . '</a>';
+                }
             } else {
                 $exception = true;
             }
         }
 
+        /**
+         * Filters the content of the object name column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_object_name', $render, $item, $this );
+        /**
+         * Filters the row action links for the object name column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_object_name', $actions, $item, $this );
 
         if ( $exception ) {
@@ -1099,7 +1329,21 @@ class Logs extends Table {
                 'view' => '<a href="' . $this->_view( 'context', 'filter-context=' . $item->context ) . '">' . __( 'Logs', 'coreactivity' ) . '</a>',
         );
 
+        /**
+         * Filters the content of the context column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_context', $render, $item, $this );
+        /**
+         * Filters the row action links for the context column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_context', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1112,7 +1356,21 @@ class Logs extends Table {
                 'view' => '<a href="' . $this->_view( 'method', 'filter-method=' . $item->method ) . '">' . __( 'Logs', 'coreactivity' ) . '</a>',
         );
 
+        /**
+         * Filters the content of the HTTP method column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_method', $render, $item, $this );
+        /**
+         * Filters the row action links for the HTTP method column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_method', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1123,7 +1381,21 @@ class Logs extends Table {
 
         $actions = array();
 
+        /**
+         * Filters the content of the protocol column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_protocol', $render, $item, $this );
+        /**
+         * Filters the row action links for the protocol column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_protocol', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1135,7 +1407,21 @@ class Logs extends Table {
 
         $actions = array();
 
+        /**
+         * Filters the content of the timestamp column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_logged', $render, $item, $this );
+        /**
+         * Filters the row action links for the timestamp column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_logged', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1166,7 +1452,21 @@ class Logs extends Table {
 
         $render = empty( $items ) ? '/' : '<ul><li>' . join( '</li><li>', $items ) . '</li></ul>';
 
+        /**
+         * Filters the content of the device detection column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_detection', $render, $item, $this );
+        /**
+         * Filters the row action links for the device detection column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_detection', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );
@@ -1177,6 +1477,13 @@ class Logs extends Table {
     }
 
     protected function column_meta_data( $item ) : string {
+        /**
+         * Filters the metadata keys displayed in the Meta column. The default hook prefix is coreactivity.
+         *
+         * @param array $show The keys to display.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $show = apply_filters( $this->_filter_key . '_meta_column_show', $this->get_meta_column_keys( $item->component, $item->event ), $item, $this );
 
         $actions = array();
@@ -1196,7 +1503,21 @@ class Logs extends Table {
 
         $render = empty( $items ) ? '/' : '<ul>' . join( '', $items ) . '</ul>';
 
+        /**
+         * Filters the content of the metadata column.
+         *
+         * @param string $render The current cell content.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $render  = apply_filters( 'coreactivity_logs_field_render_meta', $render, $item, $this );
+        /**
+         * Filters the row action links for the metadata column.
+         *
+         * @param array $actions Action links keyed by action name.
+         * @param object $item The current log entry.
+         * @param Logs $table The log table instance.
+         */
         $actions = apply_filters( 'coreactivity_logs_field_actions_meta', $actions, $item, $this );
 
         return $render . $this->row_actions( $actions );

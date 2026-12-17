@@ -32,7 +32,7 @@ use Dev4Press\Plugin\CoreActivity\Plugins\Jetpack;
 use Dev4Press\Plugin\CoreActivity\Plugins\SweepPress;
 use Dev4Press\Plugin\CoreActivity\Plugins\UserSwitching;
 use Dev4Press\Plugin\CoreActivity\Plugins\WooCommerce;
-use Dev4Press\v55\Core\Quick\Str;
+use Dev4Press\v56\Core\Quick\Str;
 use stdClass;
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -94,7 +94,17 @@ class Activity {
 	}
 
 	public function prepare() {
+		/**
+		 * Fires before event registration to register activity components.
+		 *
+		 * @param Activity $activity The activity manager.
+		 */
 		do_action( 'coreactivity_component_registration', $this );
+		/**
+		 * Fires after component registration to register events before they are cached.
+		 *
+		 * @param Activity $activity The activity manager.
+		 */
 		do_action( 'coreactivity_events_registration', $this );
 
 		Cache::i()->set( 'events', 'registered', $this->events );
@@ -123,6 +133,11 @@ class Activity {
 			}
 		}
 
+		/**
+		 * Fires after component and event registration so components can initialize tracking.
+		 *
+		 * @param Activity $activity The activity manager.
+		 */
 		do_action( 'coreactivity_tracking_ready', $this );
 	}
 
@@ -133,6 +148,11 @@ class Activity {
 			'plugin'    => __( 'Plugin', 'coreactivity' ),
 		);
 
+		/**
+		 * Filters the object types available to the activity manager.
+		 *
+		 * @param array $object_types Object type labels keyed by slug.
+		 */
 		$this->object_types = apply_filters( 'coreactivity_registered_object_types', array(
 			'post'         => __( 'Post', 'coreactivity' ),
 			'post-meta'    => __( 'Post Meta', 'coreactivity' ),

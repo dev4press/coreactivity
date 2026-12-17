@@ -2,23 +2,23 @@
 Contributors: GDragoN
 Donate link: https://buymeacoffee.com/millan
 Tags: dev4press, activity log, activity, audit log, event log
-Stable tag: 3.1.1
-Requires at least: 6.1
-Tested up to: 7.0
-Requires PHP: 8.0
+Stable tag: 3.2
+Requires at least: 6.4
+Tested up to: 7.2
+Requires PHP: 8.1
 Requires CP: 2.0
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-Monitor and log all kinds of activity happening on the WordPress website, with fine control over events to log, detailed log and events panels...
+Monitor WordPress activity, choose which events to log, and investigate entries with detailed logs and filters.
 
 == Description ==
-CoreActivity is a free plugin for monitoring and logging various activities of the WordPress powered website. The plugin is highly modular, with events registered and controlled by multiple Components.
+coreActivity is a free plugin for monitoring activity on your WordPress site. Its components track supported events, and you can choose which events to log and inspect their details in the activity log.
 
 = Quick Introduction Video =
 https://www.youtube.com/watch?v=JCukiRMWjeA
 
-Currently, plugin has 28 components with a total of 182 events, with direct integration with 12 popular plugins.
+The plugin includes 28 components with 182 events, including integrations with 12 plugins.
 
 = WordPress Core Components =
 * Attachments (3 events)
@@ -46,24 +46,24 @@ Currently, plugin has 28 components with a total of 182 events, with direct inte
 * bbPress (6 events)
 * BuddyPress (4 events)
 * Contact Form 7 (3 events)
-* DebugPress (9 event)
+* DebugPress (9 events)
 * Duplicate Post (1 event)
 * Forminator (1 event)
-* GD Forum Manager (4 event)
+* forumManager for bbPress (4 events)
 * Gravity Forms (6 events)
 * Jetpack (2 events)
-* SweepPress (11 event)
+* SweepPress (11 events)
 * User Switching (4 events)
 * WooCommerce (6 events)
 
-= Geo Location of IPs =
-The plugin can locate where the IP making the request is coming from. There are currently three methods available, with more coming in the future:
+= IP Geolocation =
+The plugin can look up the approximate location of a request's IP address using one of three methods:
 
 * Online via GeoJS.io website
 * IP2Location Local Database
 * MaxMind GeoLite2 Local Database
 
-To use IP2Location, you need to have an account on IP2Location, to get the download token, and getting the Lite versions of the database is free. To use MaxMind GeoLite2, you need to have MaxMind account, and the license for downloading the files, it is free for the GeoLite2 database files. Plugin supports use of all Lite databases for both providers, and using the provided token it can keep the database updated on a weekly basis.
+IP2Location and MaxMind GeoLite2 require an account and download credentials from the respective provider. Both offer free Lite databases. The plugin supports their Lite databases and can update them weekly using the supplied credentials.
 
 = More Features =
 * Instant Notifications
@@ -79,49 +79,63 @@ To use IP2Location, you need to have an account on IP2Location, to get the downl
 
 = Home, Documentation and GitHub =
 * Learn more about the plugin: [CoreActivity Website](https://www.dev4press.com/plugins/coreactivity/)
-* Plugin Knowledge Base: [CoreActivity Support](https://www.dev4press.com/kb/coreactivity/)
+* Plugin documentation and knowledge base: [coreActivity Documentation](https://www.dev4press.com/kb/product/coreactivity/)
 * Contribute to plugin development: [CoreActivity on GitHub](https://github.com/dev4press/coreactivity)
 
 == Installation ==
 = General Requirements =
-* PHP: 8.0 or newer
+* PHP: 8.1 or newer
 
 = PHP Notice =
-* Plugin doesn't work with PHP 7.4 or older versions.
+* Plugin doesn't work with PHP 8.0 or older versions.
 
 = WordPress Requirements =
-* WordPress: 6.1 or newer
+* WordPress: 6.4 or newer
 
 = WordPress Notice =
-* Plugin may work with WordPress 6.0 or older versions, but there is no guarantee of that, and plugin is no longer tested with these WordPress versions.
+* Older WordPress versions are not supported or tested.
 
 = Basic Installation =
 * Plugin folder in the WordPress plugins should be `coreactivity`.
 * Upload `coreactivity` folder to the `/wp-content/plugins/` directory.
 * Activate the plugin through the 'Plugins' menu in WordPress.
-* Plugin adds a new top level menu called 'CoreActivity' inside Tools.
-* Check all the plugin settings before using the plugin.
+* Open the 'CoreActivity' administration menu and review the settings and events you want to log.
 
 == Frequently Asked Questions ==
 = Where can I configure the plugin? =
 Open the newly added top level `CoreActivity` panel, and there you will find the 'Settings' page.
 
 = How is the events detection working? =
-Plugin uses a system of filters and actions in WordPress (and supported plugins) to hook and process information and log events based on that. If the changes to the website are done by direct database manipulation via queries or custom functions that don't use established procedures, plugin can't detect such events.
+The plugin uses WordPress and supported plugin actions and filters to detect events. Changes made directly in the database, or by code that bypasses the relevant hooks, may not be detected.
 
 = How are the log entries stored? =
 Plugin creates three new database tables where all events are registered, and all the events logged.
 
 = How much the logging process slows down the website? =
-If you have all events enabled, the plugin will add 150+ hooks into various elements of WordPress and plugins. That is not too much when compared to 3000+ hooks WordPress runs on average, so it will not have a big impact on WordPress performance. And, it is a good idea to disable events you don't need to use.
+The impact depends on the events enabled and the activity on your site. Disable events you do not need, and monitor performance and log growth on busy sites.
 
 = Will coreActivity work if the cache plugin is used? =
 Yes. But since cache plugins are bypassing WordPress to serve cached response, some events will be affected when the cached response is returned. To learn more, check out this article: [CoreActivity and Cache Plugins](https://www.dev4press.com/kb/article/coreactivity-cache-plugins/).
 
 = How precise is GEO Location? =
-If the database for GEO location is regularly updated, locating the IP to the country is most likely close to 100% precise. When it comes to more detailed location within the country, that is not always precise, and it depends on the country.
+IP geolocation is approximate. Accuracy varies by provider, location, network, and the age of the database; city-level results can be less reliable than country-level results.
 
 == Changelog ==
+= 3.2 (2026.12.17) =
+* New: plugin tested with `WordPress` up to 7.2
+* New: updated plugin system requirements
+* New: settings to control REST API request logging
+* New: reorganized CSS/JS files and build process
+* Edit: improve failed login passwords, authentication cookies, and signup keys
+* Edit: GeoIP Library 3.4.0
+* Edit: Device Detector Library 6.5.2
+* Edit: Dev4Press Library 5.6.5
+* Fix: restrict live logs to the authorized site in multisite
+* Fix: restrict log deletion to the authorized site in multisite
+* Fix: enforce capability checks for log and event AJAX actions
+* Fix: escape logged request values and metadata array keys in the log display
+* Fix: escape WHOIS responses displayed in the admin dialog
+
 = 3.1.1 (2026.07.17) =
 * New: plugin tested with `WordPress` up to 7.0
 * Edit: Device Detector Library 6.5.1

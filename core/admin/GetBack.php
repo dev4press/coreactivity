@@ -4,8 +4,8 @@ namespace Dev4Press\Plugin\CoreActivity\Admin;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
 use Dev4Press\Plugin\CoreActivity\Log\Activity;
-use Dev4Press\v55\Core\Admin\GetBack as BaseGetBack;
-use Dev4Press\v55\Core\Quick\Sanitize;
+use Dev4Press\v56\Core\Admin\GetBack as BaseGetBack;
+use Dev4Press\v56\Core\Quick\Sanitize;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -31,6 +31,12 @@ class GetBack extends BaseGetBack {
 			}
 		}
 
+		/**
+		 * Fires after the built-in admin GET handlers return.
+		 *
+		 * @param string $page The current admin page slug.
+		 * @param Plugin $admin The CoreActivity admin controller.
+		 */
 		do_action( 'coreactivity_admin_getback_handler', $this->p(), $this->a() );
 	}
 
@@ -53,11 +59,16 @@ class GetBack extends BaseGetBack {
 		$action = $this->get_single_action();
 
 		if ( $action == 'do-not-log' ) {
-			$object_type = Sanitize::_get_slug( 'object-type' );
-			$object_name = isset( $_GET['object-name'] ) ? Sanitize::text( urldecode( $_GET['object-name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+			if ( ! current_user_can( is_multisite() ? 'manage_network_options' : 'manage_options' ) ) {
+				wp_die( esc_html__( 'You are not allowed to change logging exceptions.', 'coreactivity' ) );
+			}
 
-			if ( ! empty( $object_name ) && ! empty( $object_type ) ) {
-				check_admin_referer( 'coreactivity-do-not-log-' . $object_name );
+			$object_type = Sanitize::_get_slug( 'object-type' );
+			$object_name = isset( $_GET['object-name'] ) ? Sanitize::text( wp_unslash( $_GET['object-name'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification,WordPress.Security.ValidatedSanitizedInput
+
+			$allowed_types = array( 'plugin', 'theme', 'option', 'cron', 'sitemeta', 'notification', 'post-meta', 'user-meta', 'term-meta', 'comment-meta' );
+			if ( ! empty( $object_name ) && in_array( $object_type, $allowed_types, true ) ) {
+				check_admin_referer( 'coreactivity-do-not-log-' . $object_type . '-' . $object_name );
 
 				$option = 'exceptions_' . $object_type . '_list';
 
@@ -114,6 +125,10 @@ class GetBack extends BaseGetBack {
 	private function bulk_panel_logs() : void {
 		check_admin_referer( 'bulk-logs' );
 
+		if ( is_multisite() && is_network_admin() ? ! current_user_can( 'manage_network_options' ) : ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You are not allowed to delete logs.', 'coreactivity' ) );
+		}
+
 		$action = $this->get_bulk_action();
 
 		if ( $action != '' ) {
@@ -121,7 +136,8 @@ class GetBack extends BaseGetBack {
 
 			if ( ! empty( $ids ) ) {
 				if ( $action == 'delete' ) {
-					DB::i()->delete_log_entries( $ids );
+					$blog_id = is_multisite() && ! is_network_admin() ? get_current_blog_id() : null;
+					DB::i()->delete_log_entries( $ids, $blog_id );
 
 					wp_redirect( $this->a()->current_url() . '&message=delete-completed' );
 					exit;

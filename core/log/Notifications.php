@@ -3,9 +3,9 @@
 namespace Dev4Press\Plugin\CoreActivity\Log;
 
 use Dev4Press\Plugin\CoreActivity\Basic\DB;
-use Dev4Press\v55\Core\DateTime;
-use Dev4Press\v55\Core\Quick\Str;
-use Dev4Press\v55\Core\Quick\WPR;
+use Dev4Press\v56\Core\DateTime;
+use Dev4Press\v56\Core\Quick\Str;
+use Dev4Press\v56\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -288,6 +288,12 @@ https://www.dev4press.com/plugins/coreactivity/',
 			$notification['emails'] = array( get_site_option( 'admin_email' ) );
 		}
 
+		/**
+		 * Filters the email for the daily digest, weekly digest, or instant notification before tag replacement and sending.
+		 * The hook name is coreactivity_daily_digest_email, coreactivity_weekly_digest_email, or coreactivity_instant_notification_email.
+		 *
+		 * @param array $notification Email subject, message, recipients, tags, events, and period.
+		 */
 		$notification = apply_filters( $filter, $notification );
 
 		$notification['subject'] = Str::replace_tags( $notification['subject'], $notification['tags'] );

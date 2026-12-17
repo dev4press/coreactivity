@@ -6,7 +6,7 @@ use Dev4Press\Plugin\CoreActivity\Log\Cleanup;
 use Dev4Press\Plugin\CoreActivity\Log\GEO as LogLocation;
 use Dev4Press\Plugin\CoreActivity\Log\Notifications;
 use Dev4Press\Plugin\CoreActivity\Log\Statistics;
-use Dev4Press\v55\Core\Quick\WPR;
+use Dev4Press\v56\Core\Quick\WPR;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -14,16 +14,61 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Jobs {
 	private function __construct() {
+		/**
+		 * Processes queued instant notifications on the current site.
+		 *
+		 * The coreactivity_instant_notification WP-Cron action passes no arguments.
+		 */
 		add_action( 'coreactivity_instant_notification', array( $this, 'instant_notification' ) );
 
 		if ( is_main_site() ) {
+			/**
+			 * Cleans up obsolete cron jobs and initializes missing user activity metadata.
+			 *
+			 * The coreactivity_daily_maintenance WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_daily_maintenance', array( $this, 'daily_maintenance' ) );
+			/**
+			 * Processes the daily activity digest.
+			 *
+			 * The coreactivity_daily_digest WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_daily_digest', array( $this, 'daily_digest' ) );
+			/**
+			 * Updates daily activity statistics.
+			 *
+			 * The coreactivity_daily_statistics WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_daily_statistics', array( $this, 'daily_statistics' ) );
+			/**
+			 * Cleans up obsolete cron jobs and processes the weekly activity digest.
+			 *
+			 * The coreactivity_weekly_digest WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_weekly_digest', array( $this, 'weekly_digest' ) );
+			/**
+			 * Checks for updates to the selected local geolocation database.
+			 *
+			 * The coreactivity_weekly_maintenance WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_weekly_maintenance', array( $this, 'weekly_maintenance' ) );
+			/**
+			 * Runs automatic log retention cleanup.
+			 *
+			 * The coreactivity_task_log_purge WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_task_log_purge', array( $this, 'task_log_purge' ) );
+			/**
+			 * Runs an on-demand update of the selected local geolocation database.
+			 *
+			 * The coreactivity_task_geo_db WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_task_geo_db', array( $this, 'task_geo_db_update' ) );
+			/**
+			 * Continues initializing missing user activity metadata.
+			 *
+			 * The coreactivity_task_users_meta WP-Cron action passes no arguments.
+			 */
 			add_action( 'coreactivity_task_users_meta', array( $this, 'task_users_meta' ) );
 
 			$this->jobs_scheduler_init();

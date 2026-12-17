@@ -38,6 +38,11 @@ class Cleanup {
 			'removed-logs' => $this->cleanup( $interval, $value, $what ),
 		);
 
+		/**
+		 * Fires after a manual log cleanup.
+		 *
+		 * @param array $data Retention period, selected event count, and number of removed logs.
+		 */
 		do_action( 'coreactivity_cleanup_completed', $data );
 	}
 
@@ -48,6 +53,11 @@ class Cleanup {
 
 		$data['removed-logs'] = $this->cleanup( 'm', $data['keep-log-months'] );
 
+		/**
+		 * Fires after an automatic log cleanup.
+		 *
+		 * @param array $data Retention period in months and number of removed logs.
+		 */
 		do_action( 'coreactivity_cleanup_auto_completed', $data );
 	}
 

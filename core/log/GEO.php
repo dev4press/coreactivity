@@ -5,11 +5,11 @@ namespace Dev4Press\Plugin\CoreActivity\Log;
 use Dev4Press\Plugin\CoreActivity\Basic\Plugin;
 use Dev4Press\Plugin\CoreActivity\Location\GeoIP2;
 use Dev4Press\Plugin\CoreActivity\Location\IP2Location;
-use Dev4Press\v55\Core\Helpers\Data;
-use Dev4Press\v55\Core\Quick\File;
-use Dev4Press\v55\Core\Quick\Misc;
-use Dev4Press\v55\Service\GEOIP\GEOJSIO;
-use Dev4Press\v55\Service\GEOIP\Location;
+use Dev4Press\v56\Core\Helpers\Data;
+use Dev4Press\v56\Core\Quick\File;
+use Dev4Press\v56\Core\Quick\Misc;
+use Dev4Press\v56\Service\GEOIP\GEOJSIO;
+use Dev4Press\v56\Service\GEOIP\Location;
 use GeoIp2\Database\Reader;
 use IP2Location\Database;
 use WP_Filesystem_Direct;
@@ -1080,7 +1080,9 @@ class GEO {
 		$location = $this->locate( $ip );
 
 		if ( $location instanceof Location ) {
-			return $location->flag();
+			$url = $location->flag();
+
+			return str_replace( 'resources/vendor/flags', 'resources/dist/flags', $url );
 		}
 
 		return '';
@@ -1090,7 +1092,9 @@ class GEO {
 		$continent = $this->continent( $code );
 		$location  = $this->country( $code ) . ( empty( $continent ) ? '' : ' (' . $continent . ')' );
 
-		return Misc::flag_from_country_code( $code, $location, strtolower( $code ) !== 'xx' ? 'active' : 'private' );
+		$url = Misc::flag_from_country_code( $code, $location, strtolower( $code ) !== 'xx' ? 'active' : 'private' );
+
+		return str_replace( 'resources/vendor/flags', 'resources/dist/flags', $url );
 	}
 
 	public function country( string $code ) : string {

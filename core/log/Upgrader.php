@@ -65,8 +65,25 @@ class Upgrader {
 					$package  = $this->get_plugin_package_url( $plugin_code );
 
 					if ( $_error ) {
+						/**
+						 * Fires when a plugin update reports an error.
+						 *
+						 * @param string $plugin_code The plugin file relative to the plugins directory.
+						 * @param array $plugin The plugin metadata.
+						 * @param string $previous The version captured before the update.
+						 * @param string $package The update package URL.
+						 * @param WP_Error $error The upgrader error.
+						 */
 						do_action( 'coreactivity_upgrader_plugin_update_error', $plugin_code, $plugin, $previous, $package, $_error );
 					} else {
+						/**
+						 * Fires when a plugin update completes successfully.
+						 *
+						 * @param string $plugin_code The plugin file relative to the plugins directory.
+						 * @param array $plugin The plugin metadata.
+						 * @param string $previous The version captured before the update.
+						 * @param string $package The update package URL.
+						 */
 						do_action( 'coreactivity_upgrader_plugin_update', $plugin_code, $plugin, $previous, $package );
 					}
 				}
@@ -75,8 +92,21 @@ class Upgrader {
 				$plugin_code = $obj->plugin_info();
 
 				if ( $_error ) {
+					/**
+					 * Fires when a plugin install reports an error.
+					 *
+					 * @param string|false $plugin_code The plugin file relative to the plugins directory.
+					 * @param array $plugin The plugin metadata.
+					 * @param WP_Error $error The upgrader error.
+					 */
 					do_action( 'coreactivity_upgrader_plugin_install_error', $plugin_code, $plugin, $_error );
 				} else {
+					/**
+					 * Fires when a plugin install completes successfully.
+					 *
+					 * @param string|false $plugin_code The plugin file relative to the plugins directory.
+					 * @param array $plugin The plugin metadata.
+					 */
 					do_action( 'coreactivity_upgrader_plugin_install', $plugin_code, $plugin );
 				}
 			} else if ( 'theme' == $_type && 'update' == $_action ) {
@@ -89,8 +119,25 @@ class Upgrader {
 
 					if ( $theme instanceof WP_Theme ) {
 						if ( $_error ) {
+							/**
+							 * Fires when a theme update reports an error.
+							 *
+							 * @param string $theme_code The theme directory slug.
+							 * @param WP_Theme $theme The theme metadata.
+							 * @param string $previous The version captured before the update.
+							 * @param string $package The update package URL.
+							 * @param WP_Error $error The upgrader error.
+							 */
 							do_action( 'coreactivity_upgrader_theme_update_error', $theme_code, $theme, $previous, $package, $_error );
 						} else {
+							/**
+							 * Fires when a theme update completes successfully.
+							 *
+							 * @param string $theme_code The theme directory slug.
+							 * @param WP_Theme $theme The theme metadata.
+							 * @param string $previous The version captured before the update.
+							 * @param string $package The update package URL.
+							 */
 							do_action( 'coreactivity_upgrader_theme_update', $theme_code, $theme, $previous, $package );
 						}
 					}
@@ -100,8 +147,21 @@ class Upgrader {
 				$theme_code = $obj->result['destination_name'] ?? '';
 
 				if ( $_error ) {
+					/**
+					 * Fires when a theme install reports an error.
+					 *
+					 * @param string $theme_code The theme directory slug.
+					 * @param array $theme The theme metadata.
+					 * @param WP_Error $error The upgrader error.
+					 */
 					do_action( 'coreactivity_upgrader_theme_install_error', $theme_code, $theme, $_error );
 				} else {
+					/**
+					 * Fires when a theme install completes successfully.
+					 *
+					 * @param string $theme_code The theme directory slug.
+					 * @param array $theme The theme metadata.
+					 */
 					do_action( 'coreactivity_upgrader_theme_install', $theme_code, $theme );
 				}
 			}

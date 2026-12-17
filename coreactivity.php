@@ -6,10 +6,10 @@
  * Author:            Milan Petrovic
  * Author URI:        https://www.dev4press.com/
  * Text Domain:       coreactivity
- * Version:           3.1.1
- * Requires at least: 6.1
- * Tested up to:      7.0
- * Requires PHP:      8.0
+ * Version:           3.2
+ * Requires at least: 6.4
+ * Tested up to:      7.2
+ * Requires PHP:      8.1
  * Requires CP:       2.0
  * Network:           true
  * License:           GPLv3 or later
@@ -34,13 +34,13 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>
  */
 
-use Dev4Press\v55\WordPress;
+use Dev4Press\v56\WordPress;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const COREACTIVITY_VERSION = '3.0';
+const COREACTIVITY_VERSION = '3.2';
 const COREACTIVITY_FILE    = __FILE__;
 
 $coreactivity_dirname_basic = dirname( COREACTIVITY_FILE ) . '/';
@@ -60,10 +60,10 @@ require_once COREACTIVITY_PATH . 'core/functions.php';
 coreactivity();
 coreactivity_settings();
 
-if ( WordPress::instance()->is_admin() ) {
+if ( WordPress::i()->is_admin() ) {
 	coreactivity_admin();
 }
 
-if ( WordPress::instance()->is_ajax() ) {
+if ( WordPress::i()->is_ajax() ) {
 	coreactivity_ajax();
 }

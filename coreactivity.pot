@@ -1,207 +1,45 @@
-#, fuzzy
+# Copyright (C) 2026 Milan Petrovic
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Plural - Forms: nplurals = INTEGER; plural = EXPRESSION;\n"
-"Project-Id-Version: coreActivity\n"
-"POT-Creation-Date: 02/05/2026 08:38:39 PM\n"
-"Language-Team: Milan Petrovic <support@dev4press.com>\n"
+"Project-Id-Version: coreActivity: Activity Logging for WordPress 3.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/coreactivity\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: GD i18n 2.8; www.dev4press.com\n"
+"POT-Creation-Date: 2026-12-17T08:27:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: coreactivity\n"
 
-#: core/admin/meta/Users.php:54
-#: core/admin/Settings.php:528
-#: core/admin/Settings.php:562
-#: core/admin/Settings.php:597
-#: core/basic/Wizard.php:186
-msgid "Log"
+#. Plugin Name of the plugin
+#: coreactivity.php
+msgid "coreActivity: Activity Logging for WordPress"
 msgstr ""
 
-#: core/admin/meta/Users.php:60
-#: core/admin/Settings.php:523
-#: core/admin/Settings.php:557
-#: core/admin/Settings.php:592
-#: core/table/Events.php:96
-msgid "Status"
+#. Plugin URI of the plugin
+#: coreactivity.php
+msgid "https://www.dev4press.com/plugins/coreactivity/"
 msgstr ""
 
-#: core/admin/meta/Users.php:61
-msgid "Last Active"
+#. Description of the plugin
+#: coreactivity.php
+msgid "Monitor and log all kinds of activity happening on the WordPress website, with fine control over events to log, detailed log and events panels, and more."
 msgstr ""
 
-#: core/admin/meta/Users.php:62
-msgid "Last Login"
+#. Author of the plugin
+#: coreactivity.php
+msgid "Milan Petrovic"
 msgstr ""
 
-#: core/admin/meta/Users.php:71
-#: core/admin/Data.php:50
-msgid "Online"
+#. Author URI of the plugin
+#: coreactivity.php
+msgid "https://www.dev4press.com/"
 msgstr ""
 
-#: core/admin/meta/Users.php:73
-msgid "Offline"
-msgstr ""
-
-#: core/admin/panel/About.php:20
-#: forms/content-dashboard-overall.php:22
-msgid "Components"
-msgstr ""
-
-#: core/admin/panel/Dashboard.php:22
-#: core/admin/Help.php:88
-#: core/admin/Help.php:89
-#: core/admin/Plugin.php:136
-#: core/basic/AdminBar.php:105
-#: forms/content-dashboard-overall.php:34
-msgid "Events"
-msgstr ""
-
-#: core/admin/panel/Dashboard.php:30
-#: forms/content-dashboard-blog.php:19
-msgid "Network Dashboard"
-msgstr ""
-
-#: core/admin/panel/Dashboard.php:39
-#: core/admin/Help.php:71
-#: core/admin/Help.php:72
-#: core/admin/Plugin.php:129
-#: core/basic/AdminBar.php:112
-#: core/table/Events.php:101
-#: core/table/Logs.php:900
-#: core/table/Logs.php:920
-#: core/table/Logs.php:1017
-#: core/table/Logs.php:1030
-#: core/table/Logs.php:1095
-#: core/table/Logs.php:1108
-#: core/table/Logs.php:976
-msgid "Logs"
-msgstr ""
-
-#: core/admin/panel/Events.php:21
-#: core/admin/panel/Logs.php:22
-msgid "Rows"
-msgstr ""
-
-#: core/admin/panel/Settings.php:19
-msgid "Logging Data"
-msgstr ""
-
-#: core/admin/panel/Settings.php:21
-msgid "Logging"
-msgstr ""
-
-#: core/admin/panel/Settings.php:23
-msgid "Settings related to logging of main activity information."
-msgstr ""
-
-#: core/admin/panel/Settings.php:26
-msgid "Optional Data"
-msgstr ""
-
-#: core/admin/panel/Settings.php:28
-msgid "Settings related to logging of optional data."
-msgstr ""
-
-#: core/admin/panel/Settings.php:31
-msgid "Exceptions"
-msgstr ""
-
-#: core/admin/panel/Settings.php:33
-msgid "Some of the components can use these exceptions to limit the logging and skip some events."
-msgstr ""
-
-#: core/admin/panel/Settings.php:36
-#: core/admin/Settings.php:333
-#: core/basic/Wizard.php:185
-msgid "Geo Location"
-msgstr ""
-
-#: core/admin/panel/Settings.php:38
-msgid "Plugin can use online geolocation services, or the local database for geolocation."
-msgstr ""
-
-#: core/admin/panel/Settings.php:41
-msgid "Logs Panel"
-msgstr ""
-
-#: core/admin/panel/Settings.php:43
-msgid "Log Core"
-msgstr ""
-
-#: core/admin/panel/Settings.php:45
-msgid "Settings related to some aspects for the Logs panel display."
-msgstr ""
-
-#: core/admin/panel/Settings.php:48
-#: core/admin/Settings.php:536
-#: core/admin/Settings.php:570
-#: core/admin/Settings.php:605
-msgid "Advanced"
-msgstr ""
-
-#: core/admin/panel/Settings.php:50
-msgid "More advanced settings that should not be changed for most websites."
-msgstr ""
-
-#: core/admin/panel/Settings.php:53
-msgid "Tracking"
-msgstr ""
-
-#: core/admin/panel/Settings.php:55
-msgid "Features"
-msgstr ""
-
-#: core/admin/panel/Settings.php:57
-msgid "Additional settings for some of the plugin tracking features."
-msgstr ""
-
-#: core/admin/panel/Settings.php:60
-#: core/admin/panel/Tools.php:30
-#: core/basic/Wizard.php:187
-#: core/components/Notification.php:75
-#: core/table/Events.php:104
-msgid "Notifications"
-msgstr ""
-
-#: core/admin/panel/Settings.php:62
-msgid "Settings related to instant, daily and weekly email notifications."
-msgstr ""
-
-#: core/admin/panel/Settings.php:65
-msgid "Maintenance"
-msgstr ""
-
-#: core/admin/panel/Settings.php:67
-msgid "Settings related to maintenance and cleanup of the log database tables."
-msgstr ""
-
-#: core/admin/panel/Tools.php:18
-msgid "Data Cleanup"
-msgstr ""
-
-#: core/admin/panel/Tools.php:21
-msgid "Cleanup"
-msgstr ""
-
-#: core/admin/panel/Tools.php:22
-msgid "Using this tool, you can cleanup log entries."
-msgstr ""
-
-#: core/admin/panel/Tools.php:33
-msgid "Configuration"
-msgstr ""
-
-#: core/admin/panel/Tools.php:35
-#: core/admin/Plugin.php:106
-msgid "Update"
-msgstr ""
-
-#: core/admin/panel/Tools.php:36
-msgid "Using this tool, bulk enable or disable events for notifications."
-msgstr ""
-
-#: core/admin/AJAX.php:124
+#: core/admin/AJAX.php:144
 msgid "WhoIs check failed"
 msgstr ""
 
@@ -269,8 +107,13 @@ msgstr ""
 msgid "Logged data older than 2 years"
 msgstr ""
 
+#: core/admin/Data.php:50
+#: core/admin/meta/Users.php:82
+msgid "Online"
+msgstr ""
+
 #: core/admin/Data.php:51
-#: core/admin/Settings.php:354
+#: core/admin/Settings.php:356
 msgid "IP2Location Database"
 msgstr ""
 
@@ -304,6 +147,14 @@ msgstr ""
 
 #: core/admin/Data.php:69
 msgid "GeoLite2: Country, City, Location, ZIP, Timezone"
+msgstr ""
+
+#: core/admin/GetBack.php:63
+msgid "You are not allowed to change logging exceptions."
+msgstr ""
+
+#: core/admin/GetBack.php:129
+msgid "You are not allowed to delete logs."
 msgstr ""
 
 #: core/admin/Help.php:43
@@ -366,6 +217,22 @@ msgstr ""
 msgid "Main Events panel lists counts for each component and event based on all the log records currently in the database."
 msgstr ""
 
+#: core/admin/Help.php:71
+#: core/admin/Help.php:72
+#: core/admin/panel/Dashboard.php:39
+#: core/admin/Plugin.php:129
+#: core/basic/AdminBar.php:112
+#: core/table/Events.php:101
+#: core/table/Logs.php:1032
+#: core/table/Logs.php:1066
+#: core/table/Logs.php:1150
+#: core/table/Logs.php:1205
+#: core/table/Logs.php:1232
+#: core/table/Logs.php:1329
+#: core/table/Logs.php:1356
+msgid "Logs"
+msgstr ""
+
 #: core/admin/Help.php:73
 msgid "This is the core of the coreActivity plugin, panel where all the logged records are displayed. There are few important things to know."
 msgstr ""
@@ -386,6 +253,15 @@ msgstr ""
 msgid "Logs Panel Settings"
 msgstr ""
 
+#: core/admin/Help.php:88
+#: core/admin/Help.php:89
+#: core/admin/panel/Dashboard.php:22
+#: core/admin/Plugin.php:136
+#: core/basic/AdminBar.php:105
+#: forms/content-dashboard-overall.php:34
+msgid "Events"
+msgstr ""
+
 #: core/admin/Help.php:90
 msgid "This panel shows all the registered components and events, along with the status toggle, and toggles for the notifications."
 msgstr ""
@@ -398,12 +274,165 @@ msgstr ""
 msgid "Log records counts are based on the current number of records in the logs belonging to each event."
 msgstr ""
 
-#: core/admin/Plugin.php:187
-msgid "coreActivity events logging has been disabled. You can enable it again from the plugin Dashboard."
+#: core/admin/meta/Users.php:54
+#: core/admin/Settings.php:531
+#: core/admin/Settings.php:565
+#: core/admin/Settings.php:600
+#: core/basic/Wizard.php:186
+msgid "Log"
 msgstr ""
 
-#: core/admin/Plugin.php:188
-msgid "coreActivity Dashboard"
+#: core/admin/meta/Users.php:66
+#: core/admin/Settings.php:526
+#: core/admin/Settings.php:560
+#: core/admin/Settings.php:595
+#: core/table/Events.php:96
+msgid "Status"
+msgstr ""
+
+#: core/admin/meta/Users.php:67
+msgid "Last Active"
+msgstr ""
+
+#: core/admin/meta/Users.php:68
+msgid "Last Login"
+msgstr ""
+
+#: core/admin/meta/Users.php:84
+msgid "Offline"
+msgstr ""
+
+#: core/admin/panel/About.php:20
+#: forms/content-dashboard-overall.php:22
+msgid "Components"
+msgstr ""
+
+#: core/admin/panel/Dashboard.php:30
+#: forms/content-dashboard-blog.php:19
+msgid "Network Dashboard"
+msgstr ""
+
+#: core/admin/panel/Events.php:21
+#: core/admin/panel/Logs.php:22
+msgid "Rows"
+msgstr ""
+
+#: core/admin/panel/Settings.php:19
+msgid "Logging Data"
+msgstr ""
+
+#: core/admin/panel/Settings.php:21
+msgid "Logging"
+msgstr ""
+
+#: core/admin/panel/Settings.php:23
+msgid "Settings related to logging of main activity information."
+msgstr ""
+
+#: core/admin/panel/Settings.php:26
+msgid "Optional Data"
+msgstr ""
+
+#: core/admin/panel/Settings.php:28
+msgid "Settings related to logging of optional data."
+msgstr ""
+
+#: core/admin/panel/Settings.php:31
+msgid "Exceptions"
+msgstr ""
+
+#: core/admin/panel/Settings.php:33
+msgid "Some of the components can use these exceptions to limit the logging and skip some events."
+msgstr ""
+
+#: core/admin/panel/Settings.php:36
+#: core/admin/Settings.php:335
+#: core/basic/Wizard.php:185
+msgid "Geo Location"
+msgstr ""
+
+#: core/admin/panel/Settings.php:38
+msgid "Plugin can use online geolocation services, or the local database for geolocation."
+msgstr ""
+
+#: core/admin/panel/Settings.php:41
+msgid "Logs Panel"
+msgstr ""
+
+#: core/admin/panel/Settings.php:43
+msgid "Log Core"
+msgstr ""
+
+#: core/admin/panel/Settings.php:45
+msgid "Settings related to some aspects for the Logs panel display."
+msgstr ""
+
+#: core/admin/panel/Settings.php:48
+#: core/admin/Settings.php:539
+#: core/admin/Settings.php:573
+#: core/admin/Settings.php:608
+msgid "Advanced"
+msgstr ""
+
+#: core/admin/panel/Settings.php:50
+msgid "More advanced settings that should not be changed for most websites."
+msgstr ""
+
+#: core/admin/panel/Settings.php:53
+msgid "Tracking"
+msgstr ""
+
+#: core/admin/panel/Settings.php:55
+msgid "Features"
+msgstr ""
+
+#: core/admin/panel/Settings.php:57
+msgid "Additional settings for some of the plugin tracking features."
+msgstr ""
+
+#: core/admin/panel/Settings.php:60
+#: core/admin/panel/Tools.php:30
+#: core/basic/Wizard.php:187
+#: core/components/Notification.php:75
+#: core/table/Events.php:104
+msgid "Notifications"
+msgstr ""
+
+#: core/admin/panel/Settings.php:62
+msgid "Settings related to instant, daily and weekly email notifications."
+msgstr ""
+
+#: core/admin/panel/Settings.php:65
+msgid "Maintenance"
+msgstr ""
+
+#: core/admin/panel/Settings.php:67
+msgid "Settings related to maintenance and cleanup of the log database tables."
+msgstr ""
+
+#: core/admin/panel/Tools.php:18
+msgid "Data Cleanup"
+msgstr ""
+
+#: core/admin/panel/Tools.php:21
+msgid "Cleanup"
+msgstr ""
+
+#: core/admin/panel/Tools.php:22
+msgid "Using this tool, you can cleanup log entries."
+msgstr ""
+
+#: core/admin/panel/Tools.php:33
+msgid "Configuration"
+msgstr ""
+
+#: core/admin/panel/Tools.php:35
+#: core/admin/Plugin.php:106
+msgid "Update"
+msgstr ""
+
+#: core/admin/panel/Tools.php:36
+msgid "Using this tool, bulk enable or disable events for notifications."
 msgstr ""
 
 #: core/admin/Plugin.php:98
@@ -445,8 +474,16 @@ msgid "Tools"
 msgstr ""
 
 #: core/admin/Plugin.php:158
-#: core/admin/Settings.php:669
+#: core/admin/Settings.php:672
 msgid "Setup Wizard"
+msgstr ""
+
+#: core/admin/Plugin.php:187
+msgid "coreActivity events logging has been disabled. You can enable it again from the plugin Dashboard."
+msgstr ""
+
+#: core/admin/Plugin.php:188
+msgid "coreActivity Dashboard"
 msgstr ""
 
 #: core/admin/Plugin.php:198
@@ -546,666 +583,686 @@ msgid "REST-API"
 msgstr ""
 
 #: core/admin/Settings.php:119
-msgid "Skip read logging for server requests"
+msgid "Log API request BODY"
 msgstr ""
 
 #: core/admin/Settings.php:119
+msgid "This can contain sensitive or privacy related information, and it is not logged by default."
+msgstr ""
+
+#: core/admin/Settings.php:120
+msgid "Log API request Query"
+msgstr ""
+
+#: core/admin/Settings.php:120
+msgid "This may contain sensitive or privacy related information, and it is logged by default as it useful as a security related data."
+msgstr ""
+
+#: core/admin/Settings.php:121
+msgid "Skip read logging for server requests"
+msgstr ""
+
+#: core/admin/Settings.php:121
 msgid "If read requests for REST-API are coming from the website own server, the plugin will skip logging those requests."
 msgstr ""
 
-#: core/admin/Settings.php:127
+#: core/admin/Settings.php:129
 msgid "IP Location Data"
 msgstr ""
 
-#: core/admin/Settings.php:134
-#: forms/dialog-data.php:96
+#: core/admin/Settings.php:136
+#: forms/dialog-data.php:110
 msgid "Country Code"
 msgstr ""
 
-#: core/admin/Settings.php:134
+#: core/admin/Settings.php:136
 msgid "Each log entry IP will be geo-located, and if possible, the country code will be stored in the main log database table."
 msgstr ""
 
-#: core/admin/Settings.php:136
+#: core/admin/Settings.php:138
 msgid "Each time logging is requested, plugin will try to determine the country for the IP and save it in the main database."
 msgstr ""
 
-#: core/admin/Settings.php:137
+#: core/admin/Settings.php:139
 msgid "Country for IP can change over time (especially for the IP4), and this will add permanent mark of the country into the log at the time it is logged."
 msgstr ""
 
-#: core/admin/Settings.php:145
+#: core/admin/Settings.php:147
 msgid "GEOLocation Settings"
 msgstr ""
 
-#: core/admin/Settings.php:149
+#: core/admin/Settings.php:151
 msgid "Expanded Meta Information"
 msgstr ""
 
-#: core/admin/Settings.php:149
+#: core/admin/Settings.php:151
 msgid "Any additional geolocation data will be logged as a meta data."
 msgstr ""
 
-#: core/admin/Settings.php:151
+#: core/admin/Settings.php:153
 msgid "This data, along the country code for the IP will be later used to display IP location in the log."
 msgstr ""
 
-#: core/admin/Settings.php:152
+#: core/admin/Settings.php:154
 msgid "Information provided by the geolocation can contain only country, or it can have expanded information."
 msgstr ""
 
-#: core/admin/Settings.php:160
-#: core/admin/Settings.php:216
-#: core/admin/Settings.php:469
+#: core/admin/Settings.php:162
+#: core/admin/Settings.php:218
+#: core/admin/Settings.php:472
 msgid "Meta Data"
 msgstr ""
 
-#: core/admin/Settings.php:163
+#: core/admin/Settings.php:165
 msgid "Standard"
 msgstr ""
 
-#: core/admin/Settings.php:167
+#: core/admin/Settings.php:169
 msgid "User Agent"
 msgstr ""
 
-#: core/admin/Settings.php:167
+#: core/admin/Settings.php:169
 msgid "If the request has user agent string, it will be logged as the log entry meta data."
 msgstr ""
 
-#: core/admin/Settings.php:168
+#: core/admin/Settings.php:170
 msgid "User agent can be used to extract information about the request source device, OS, browsers, and more."
 msgstr ""
 
-#: core/admin/Settings.php:169
+#: core/admin/Settings.php:171
 msgid "User agent data is not always reliable, because request source can spoof the user agent and set it to anything."
 msgstr ""
 
-#: core/admin/Settings.php:171
+#: core/admin/Settings.php:173
 msgid "Referer"
 msgstr ""
 
-#: core/admin/Settings.php:171
+#: core/admin/Settings.php:173
 msgid "If the request has referer, it will be logged as the log entry meta data."
 msgstr ""
 
-#: core/admin/Settings.php:175
+#: core/admin/Settings.php:177
 msgid "Value Changes"
 msgstr ""
 
-#: core/admin/Settings.php:179
+#: core/admin/Settings.php:181
 msgid "Log for Arrays or Objects"
 msgstr ""
 
-#: core/admin/Settings.php:179
+#: core/admin/Settings.php:181
 msgid "If the option, sitemeta option or meta value change needs to be logged, value change by default, will be logged for scalars only. To log array or object changes, you need to enable this option."
 msgstr ""
 
-#: core/admin/Settings.php:180
+#: core/admin/Settings.php:182
 msgid "Space taken by logging changes of non scalar value will be larger, especially for big objects or array changes."
 msgstr ""
 
-#: core/admin/Settings.php:181
+#: core/admin/Settings.php:183
 msgid "If the change is occurring often, and logged objects are large, the log meta table can grow to a huge size and slow down the log process."
 msgstr ""
 
-#: core/admin/Settings.php:182
+#: core/admin/Settings.php:184
 msgid "Do not enable this option unless you fully understand what the implications are!"
 msgstr ""
 
-#: core/admin/Settings.php:187
+#: core/admin/Settings.php:189
 msgid "Device Detection"
 msgstr ""
 
-#: core/admin/Settings.php:191
+#: core/admin/Settings.php:193
 msgid "Device Information"
 msgstr ""
 
-#: core/admin/Settings.php:191
+#: core/admin/Settings.php:193
 msgid "Based on the user agent, detect the information about the device and store it as meta when the request is logged."
 msgstr ""
 
-#: core/admin/Settings.php:192
+#: core/admin/Settings.php:194
 msgid "Device detection will be done at the request log time, and will be stored as meta data."
 msgstr ""
 
-#: core/admin/Settings.php:193
-#: core/admin/Settings.php:198
+#: core/admin/Settings.php:195
+#: core/admin/Settings.php:200
 msgid "Device detection data will take additional space in the meta table."
 msgstr ""
 
-#: core/admin/Settings.php:194
+#: core/admin/Settings.php:196
 msgid "If you don't save this as metadata, plugin can still display device detection data later, if you enable User Agent logging."
 msgstr ""
 
-#: core/admin/Settings.php:196
+#: core/admin/Settings.php:198
 msgid "Filter Information"
 msgstr ""
 
-#: core/admin/Settings.php:196
+#: core/admin/Settings.php:198
 msgid "Simplified detected information will be stored as individual meta elements that can be used for the log filtering."
 msgstr ""
 
-#: core/admin/Settings.php:197
+#: core/admin/Settings.php:199
 msgid "At this time, coreActivity plugin doesn't have filter by meta data implemented!"
 msgstr ""
 
-#: core/admin/Settings.php:203
+#: core/admin/Settings.php:205
 msgid "Event Specific"
 msgstr ""
 
-#: core/admin/Settings.php:207
+#: core/admin/Settings.php:209
 msgid "Plugin or Theme Descriptions"
 msgstr ""
 
-#: core/admin/Settings.php:207
+#: core/admin/Settings.php:209
 msgid "Descriptions are available for plugins and themes, but they can be on the longer side, and usually are not useful for log analysis."
 msgstr ""
 
-#: core/admin/Settings.php:208
+#: core/admin/Settings.php:210
 msgid "Transient Value"
 msgstr ""
 
-#: core/admin/Settings.php:208
+#: core/admin/Settings.php:210
 msgid "In most cases, transient values can be huge, since transients are used as a cache of sorts, and it is not a good idea to log the actual value for transient. Transients are often changing and usually serialized."
 msgstr ""
 
-#: core/admin/Settings.php:223
-#: core/log/Activity.php:138
+#: core/admin/Settings.php:225
+#: core/log/Activity.php:158
 msgid "Post Meta"
 msgstr ""
 
-#: core/admin/Settings.php:223
-#: core/admin/Settings.php:224
 #: core/admin/Settings.php:225
 #: core/admin/Settings.php:226
+#: core/admin/Settings.php:227
+#: core/admin/Settings.php:228
 msgid "Add one or more options (exact meta key name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:224
-#: core/log/Activity.php:145
+#: core/admin/Settings.php:226
+#: core/log/Activity.php:165
 msgid "User Meta"
 msgstr ""
 
-#: core/admin/Settings.php:225
-#: core/log/Activity.php:141
+#: core/admin/Settings.php:227
+#: core/log/Activity.php:161
 msgid "Term Meta"
 msgstr ""
 
-#: core/admin/Settings.php:226
-#: core/log/Activity.php:143
+#: core/admin/Settings.php:228
+#: core/log/Activity.php:163
 msgid "Comment Meta"
 msgstr ""
 
-#: core/admin/Settings.php:232
+#: core/admin/Settings.php:234
 msgid "Component: Options"
 msgstr ""
 
-#: core/admin/Settings.php:235
+#: core/admin/Settings.php:237
 msgid "General Rules"
 msgstr ""
 
-#: core/admin/Settings.php:239
+#: core/admin/Settings.php:241
 msgid "Action Scheduler Locks"
 msgstr ""
 
-#: core/admin/Settings.php:239
+#: core/admin/Settings.php:241
 msgid "Many WordPress plugins use Actions Scheduler (as a plugin or internal component), and it can often change one or more locking options flooding the log with entries. With this enabled, any locking option of the Action Scheduler will be ignored when logging options changes."
 msgstr ""
 
-#: core/admin/Settings.php:243
-#: core/admin/Settings.php:256
-#: core/admin/Settings.php:269
-#: core/admin/Settings.php:282
-#: core/admin/Settings.php:295
-#: core/admin/Settings.php:308
+#: core/admin/Settings.php:245
+#: core/admin/Settings.php:258
+#: core/admin/Settings.php:271
+#: core/admin/Settings.php:284
+#: core/admin/Settings.php:297
+#: core/admin/Settings.php:310
 msgid "Specific Options"
 msgstr ""
 
-#: core/admin/Settings.php:247
-#: core/admin/Settings.php:260
+#: core/admin/Settings.php:249
+#: core/admin/Settings.php:262
 msgid "Options to skip"
 msgstr ""
 
-#: core/admin/Settings.php:247
-#: core/admin/Settings.php:260
+#: core/admin/Settings.php:249
+#: core/admin/Settings.php:262
 msgid "Add one or more options (exact option name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:253
+#: core/admin/Settings.php:255
 msgid "Component: Sitemeta"
 msgstr ""
 
-#: core/admin/Settings.php:266
+#: core/admin/Settings.php:268
 msgid "Component: Notification"
 msgstr ""
 
-#: core/admin/Settings.php:273
+#: core/admin/Settings.php:275
 msgid "Notifications to Skip"
 msgstr ""
 
-#: core/admin/Settings.php:273
+#: core/admin/Settings.php:275
 msgid "Add one or more notifications (exact option name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:279
+#: core/admin/Settings.php:281
 msgid "Component: WordPress"
 msgstr ""
 
-#: core/admin/Settings.php:286
+#: core/admin/Settings.php:288
 msgid "CRON to Skip"
 msgstr ""
 
-#: core/admin/Settings.php:286
+#: core/admin/Settings.php:288
 msgid "Add one or more CRON jobs (exact option name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:292
+#: core/admin/Settings.php:294
 msgid "Component: Plugin"
 msgstr ""
 
-#: core/admin/Settings.php:299
+#: core/admin/Settings.php:301
 msgid "Plugins to Skip"
 msgstr ""
 
-#: core/admin/Settings.php:299
+#: core/admin/Settings.php:301
 msgid "Add one or more plugins (exact option name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:305
+#: core/admin/Settings.php:307
 msgid "Component: Theme"
 msgstr ""
 
-#: core/admin/Settings.php:312
+#: core/admin/Settings.php:314
 msgid "Themes to Skip"
 msgstr ""
 
-#: core/admin/Settings.php:312
+#: core/admin/Settings.php:314
 msgid "Add one or more themes (exact option name) to skip from logging."
 msgstr ""
 
-#: core/admin/Settings.php:318
+#: core/admin/Settings.php:320
 msgid "Component: Errors"
 msgstr ""
 
-#: core/admin/Settings.php:321
+#: core/admin/Settings.php:323
 msgid "File Names"
 msgstr ""
 
-#: core/admin/Settings.php:325
+#: core/admin/Settings.php:327
 msgid "Regular Expressions"
 msgstr ""
 
-#: core/admin/Settings.php:325
+#: core/admin/Settings.php:327
 msgid "If the request is for a file, it will be checked with provided regular expressions. If the file matches any of these, it will not be logged."
 msgstr ""
 
-#: core/admin/Settings.php:340
-#: core/table/Logs.php:190
+#: core/admin/Settings.php:342
+#: core/table/Logs.php:238
 #: forms/dialog-data.php:20
 msgid "Method"
 msgstr ""
 
-#: core/admin/Settings.php:340
+#: core/admin/Settings.php:342
 msgid "Online geolocation is usually slower, it does make a call to the online service for geo-locating the IP."
 msgstr ""
 
-#: core/admin/Settings.php:342
+#: core/admin/Settings.php:344
 msgid "Online geolocation can be slower, since it depends on the external services to work. It can also happen for the request to timeout or fail."
 msgstr ""
 
-#: core/admin/Settings.php:343
+#: core/admin/Settings.php:345
 msgid "Database approach is the best solution since the database is on your server, and it is much faster to get the location, without having any issues that online services can have."
 msgstr ""
 
-#: core/admin/Settings.php:344
+#: core/admin/Settings.php:346
 msgid "If the selected database method is not working (database file is missing), plugin will fallback to use Online method."
 msgstr ""
 
-#: core/admin/Settings.php:364
+#: core/admin/Settings.php:366
 msgid "Token"
 msgstr ""
 
-#: core/admin/Settings.php:364
+#: core/admin/Settings.php:366
 msgid "Token is required to download and updated database file."
 msgstr ""
 
-#: core/admin/Settings.php:366
+#: core/admin/Settings.php:368
 msgid "IP2Location has free and premium services and databases. For this plugin purposes, Lite database is quite sufficient."
 msgstr ""
 
-#: core/admin/Settings.php:367
+#: core/admin/Settings.php:369
 msgid "To get the download token, register on the IP2Location Lite website, and once you are logged in there, get the download token and past it in this field."
 msgstr ""
 
-#: core/admin/Settings.php:368
-#: core/admin/Settings.php:405
+#: core/admin/Settings.php:370
+#: core/admin/Settings.php:408
 msgid "Plugin will attempt to download database file once a week during regular weekly maintenance."
 msgstr ""
 
-#: core/admin/Settings.php:378
+#: core/admin/Settings.php:380
 msgid "Register and Get token on IP2Location Lite"
 msgstr ""
 
-#: core/admin/Settings.php:382
-#: core/admin/Settings.php:419
+#: core/admin/Settings.php:384
+#: core/admin/Settings.php:422
 msgid "Database"
 msgstr ""
 
-#: core/admin/Settings.php:382
-#: core/admin/Settings.php:419
+#: core/admin/Settings.php:384
+#: core/admin/Settings.php:422
 msgid "Depending on the database you choose, you will get additional information for each IP."
 msgstr ""
 
-#: core/admin/Settings.php:384
+#: core/admin/Settings.php:386
 msgid "Country database is about 9MB in size, other databases can be up to 200MB in size."
 msgstr ""
 
-#: core/admin/Settings.php:385
-#: core/admin/Settings.php:421
+#: core/admin/Settings.php:387
+#: core/admin/Settings.php:424
 msgid "If you choose Country only database, you will be able to log in only IP country code."
 msgstr ""
 
-#: core/admin/Settings.php:391
+#: core/admin/Settings.php:393
 msgid "GEOIP2 Database"
 msgstr ""
 
-#: core/admin/Settings.php:401
+#: core/admin/Settings.php:403
 msgid "License"
 msgstr ""
 
-#: core/admin/Settings.php:401
+#: core/admin/Settings.php:403
 msgid "License is required to download and updated database file."
 msgstr ""
 
-#: core/admin/Settings.php:403
+#: core/admin/Settings.php:405
+msgid "To use this library, you must have PHP 8.1 on your server! If you activate it while using older PHP, you may encounter compatibility issues."
+msgstr ""
+
+#: core/admin/Settings.php:406
 msgid "GEOIP2 has free and premium services and databases. For this plugin purposes, Lite database is quite sufficient."
 msgstr ""
 
-#: core/admin/Settings.php:404
+#: core/admin/Settings.php:407
 msgid "To get the download license, register on the GEOIP2 website, and once you are logged in there, generate new license."
 msgstr ""
 
-#: core/admin/Settings.php:415
+#: core/admin/Settings.php:418
 msgid "Register and Get token on GeoIP2"
 msgstr ""
 
-#: core/admin/Settings.php:431
+#: core/admin/Settings.php:434
 msgid "Content Display"
 msgstr ""
 
-#: core/admin/Settings.php:434
-#: core/table/Logs.php:196
-#: core/table/Logs.php:746
+#: core/admin/Settings.php:437
+#: core/table/Logs.php:244
+#: core/table/Logs.php:832
 #: forms/dialog-data.php:16
 msgid "IP"
 msgstr ""
 
-#: core/admin/Settings.php:438
+#: core/admin/Settings.php:441
 msgid "IP GEO location flag"
 msgstr ""
 
-#: core/admin/Settings.php:438
+#: core/admin/Settings.php:441
 msgid "Show country for the logged IP."
 msgstr ""
 
-#: core/admin/Settings.php:439
+#: core/admin/Settings.php:442
 msgid "IPv4 Display"
 msgstr ""
 
-#: core/admin/Settings.php:439
+#: core/admin/Settings.php:442
 msgid "You can hide parts of the IP address when displayed. This will work for IPv4 address only, and it doesn't affect use of IP in URLs for filtering."
 msgstr ""
 
-#: core/admin/Settings.php:443
+#: core/admin/Settings.php:446
 msgid "Other Information"
 msgstr ""
 
-#: core/admin/Settings.php:447
+#: core/admin/Settings.php:450
 msgid "Simplified values"
 msgstr ""
 
-#: core/admin/Settings.php:447
+#: core/admin/Settings.php:450
 msgid "Values for columns Component and Event will be displayed using labels."
 msgstr ""
 
-#: core/admin/Settings.php:448
+#: core/admin/Settings.php:451
 msgid "User avatar"
 msgstr ""
 
-#: core/admin/Settings.php:448
+#: core/admin/Settings.php:451
 msgid "Show user avatar for logs that are related to the user."
 msgstr ""
 
-#: core/admin/Settings.php:449
+#: core/admin/Settings.php:452
 msgid "Linked Blog ID"
 msgstr ""
 
-#: core/admin/Settings.php:449
+#: core/admin/Settings.php:452
 msgid "In the multisite network mode, link the Blog ID to the Blog URL"
 msgstr ""
 
-#: core/admin/Settings.php:455
+#: core/admin/Settings.php:458
 msgid "Table Layout"
 msgstr ""
 
-#: core/admin/Settings.php:458
+#: core/admin/Settings.php:461
 msgid "Basic Data"
 msgstr ""
 
-#: core/admin/Settings.php:462
+#: core/admin/Settings.php:465
 msgid "Request as Column"
 msgstr ""
 
-#: core/admin/Settings.php:462
+#: core/admin/Settings.php:465
 msgid "Request value can be quite long, and it can cause layout issues if displayed as column. If this option is displayed, Request will be displayed as Meta value in the hidden Meta row."
 msgstr ""
 
-#: core/admin/Settings.php:463
+#: core/admin/Settings.php:466
 msgid "Protocol as Column"
 msgstr ""
 
-#: core/admin/Settings.php:463
+#: core/admin/Settings.php:466
 msgid "Protocol value would most likely be the same for each request, especially if your webserver is behind some sort of proxy setup. If this option is displayed, Protocol will be displayed as Meta value in the hidden Meta row."
 msgstr ""
 
-#: core/admin/Settings.php:464
+#: core/admin/Settings.php:467
 msgid "Object Type Column"
 msgstr ""
 
-#: core/admin/Settings.php:464
+#: core/admin/Settings.php:467
 msgid "If enabled, Object Type will have own column, if disabled, it will be displayed as a part of the Object column."
 msgstr ""
 
-#: core/admin/Settings.php:465
+#: core/admin/Settings.php:468
 msgid "Device Detection Column"
 msgstr ""
 
-#: core/admin/Settings.php:465
+#: core/admin/Settings.php:468
 msgid "Show the Device Detection information, if available."
 msgstr ""
 
-#: core/admin/Settings.php:473
+#: core/admin/Settings.php:476
 msgid "Meta Column"
 msgstr ""
 
-#: core/admin/Settings.php:473
+#: core/admin/Settings.php:476
 msgid "By default, all meta data is displayed in the hidden Meta row under main row because a lot of metadata can be quite large and will break table layout or will be unreadable. If you enable Meta column, some of the meta data will be displayed in this column, depending on the event."
 msgstr ""
 
-#: core/admin/Settings.php:479
+#: core/admin/Settings.php:482
 msgid "Log Panel Updates"
 msgstr ""
 
-#: core/admin/Settings.php:486
+#: core/admin/Settings.php:489
 msgid "Live Updates"
 msgstr ""
 
-#: core/admin/Settings.php:486
+#: core/admin/Settings.php:489
 msgid "Live AJAX requests every 10 seconds to get the latest logged events. The live functionality with take into account the Log panel current filters and view settings."
 msgstr ""
 
-#: core/admin/Settings.php:494
+#: core/admin/Settings.php:497
 msgid "Users Online Status"
 msgstr ""
 
-#: core/admin/Settings.php:501
+#: core/admin/Settings.php:504
 msgid "Online Window"
 msgstr ""
 
-#: core/admin/Settings.php:501
+#: core/admin/Settings.php:504
 msgid "Knowing if the user is online or not is not easy to achieve without session tracking, which is not advisable in WordPress powered websites. The closest online status is the last activity with some added time for approximation."
 msgstr ""
 
-#: core/admin/Settings.php:502
+#: core/admin/Settings.php:505
 msgid "Do not set this value too high, 5 to 10 minutes (in seconds) is more than enough."
 msgstr ""
 
-#: core/admin/Settings.php:504
+#: core/admin/Settings.php:507
 msgid "seconds"
 msgstr ""
 
-#: core/admin/Settings.php:516
+#: core/admin/Settings.php:519
 #: forms/content-tools-notifications.php:20
 msgid "Instant Notifications"
 msgstr ""
 
-#: core/admin/Settings.php:523
+#: core/admin/Settings.php:526
 msgid "If enabled, plugin will send instant notifications when eligible events are logged. The notifications will not be completely instant, because that can lead to the huge number of emails sent if some events occur often. Instead, after instant notification is sent, plugin will not send a new one during the predefined delay, and next one will include all eligible events from that period."
 msgstr ""
 
-#: core/admin/Settings.php:524
-#: core/admin/Settings.php:558
-#: core/admin/Settings.php:593
+#: core/admin/Settings.php:527
+#: core/admin/Settings.php:561
+#: core/admin/Settings.php:596
 msgid "Emails"
 msgstr ""
 
-#: core/admin/Settings.php:524
-#: core/admin/Settings.php:558
-#: core/admin/Settings.php:593
+#: core/admin/Settings.php:527
+#: core/admin/Settings.php:561
+#: core/admin/Settings.php:596
 msgid "One or more emails to send the notifications. If empty, it will use the website admin email."
 msgstr ""
 
-#: core/admin/Settings.php:532
-#: core/admin/Settings.php:566
-#: core/admin/Settings.php:601
+#: core/admin/Settings.php:535
+#: core/admin/Settings.php:569
+#: core/admin/Settings.php:604
 msgid "Skip Logging"
 msgstr ""
 
-#: core/admin/Settings.php:532
-#: core/admin/Settings.php:566
-#: core/admin/Settings.php:601
+#: core/admin/Settings.php:535
+#: core/admin/Settings.php:569
+#: core/admin/Settings.php:604
 msgid "If enabled, this email notification will not be logged by the plugin."
 msgstr ""
 
-#: core/admin/Settings.php:540
+#: core/admin/Settings.php:543
 msgid "Delay"
 msgstr ""
 
-#: core/admin/Settings.php:540
+#: core/admin/Settings.php:543
 msgid "This is the shortest delay between two instant notifications emails."
 msgstr ""
 
-#: core/admin/Settings.php:541
+#: core/admin/Settings.php:544
 msgid "Minutes"
 msgstr ""
 
-#: core/admin/Settings.php:550
+#: core/admin/Settings.php:553
 msgid "Daily Digest Notifications"
 msgstr ""
 
-#: core/admin/Settings.php:557
+#: core/admin/Settings.php:560
 msgid "If enabled, plugin will send daily digest email with all eligible events from the previous day."
 msgstr ""
 
-#: core/admin/Settings.php:574
-#: core/admin/Settings.php:575
-#: core/admin/Settings.php:610
-#: core/admin/Settings.php:611
+#: core/admin/Settings.php:577
+#: core/admin/Settings.php:578
+#: core/admin/Settings.php:613
+#: core/admin/Settings.php:614
 msgid "Hour"
 msgstr ""
 
-#: core/admin/Settings.php:574
-#: core/admin/Settings.php:610
+#: core/admin/Settings.php:577
+#: core/admin/Settings.php:613
 msgid "This is the hour of the day when the daily digest is created."
 msgstr ""
 
-#: core/admin/Settings.php:585
+#: core/admin/Settings.php:588
 msgid "Weekly Digest Notifications"
 msgstr ""
 
-#: core/admin/Settings.php:592
+#: core/admin/Settings.php:595
 msgid "If enabled, plugin will send weekly digest email with all eligible events from the previous 7 days."
 msgstr ""
 
-#: core/admin/Settings.php:609
+#: core/admin/Settings.php:612
 msgid "Day"
 msgstr ""
 
-#: core/admin/Settings.php:609
+#: core/admin/Settings.php:612
 msgid "This is day of the week when the daily digest is created."
 msgstr ""
 
-#: core/admin/Settings.php:623
+#: core/admin/Settings.php:626
 msgid "Auto Cleanup"
 msgstr ""
 
-#: core/admin/Settings.php:630
+#: core/admin/Settings.php:633
 msgid "Remove old entries"
 msgstr ""
 
-#: core/admin/Settings.php:630
+#: core/admin/Settings.php:633
 msgid "If enabled, maintenance will be run once a day, and all old entries will be removed."
 msgstr ""
 
-#: core/admin/Settings.php:631
+#: core/admin/Settings.php:634
 msgid "Log entries to keep"
 msgstr ""
 
-#: core/admin/Settings.php:631
+#: core/admin/Settings.php:634
 msgid "All entries older than the number of months specified here, will be removed during the maintenance."
 msgstr ""
 
-#: core/admin/Settings.php:633
+#: core/admin/Settings.php:636
 msgid "months"
 msgstr ""
 
-#: core/admin/Settings.php:642
+#: core/admin/Settings.php:645
 msgid "Notices"
 msgstr ""
 
-#: core/admin/Settings.php:649
+#: core/admin/Settings.php:652
 msgid "Logging is Disabled"
 msgstr ""
 
-#: core/admin/Settings.php:649
+#: core/admin/Settings.php:652
 msgid "If the logging is disabled, on every admin page, plugin will display a notice about it, with link to the plugin dashboard."
 msgstr ""
 
-#: core/admin/Settings.php:655
+#: core/admin/Settings.php:658
 msgid "Admin Bar Integration"
 msgstr ""
 
-#: core/admin/Settings.php:662
+#: core/admin/Settings.php:665
 msgid "Add Menu"
 msgstr ""
 
-#: core/admin/Settings.php:662
+#: core/admin/Settings.php:665
 msgid "Simple menu will be added to the WordPress admin bar, on both admin side and front end, only available to website administrators with quick links to the plugin panels."
 msgstr ""
 
-#: core/admin/Settings.php:663
+#: core/admin/Settings.php:666
 msgid "New log entries counter"
 msgstr ""
 
-#: core/admin/Settings.php:663
+#: core/admin/Settings.php:666
 msgid "Show number with the new logged entries since the last time you visited the Logs panel."
 msgstr ""
 
-#: core/admin/Settings.php:676
+#: core/admin/Settings.php:679
 msgid "Show Setup Wizard"
 msgstr ""
 
-#: core/admin/Settings.php:676
+#: core/admin/Settings.php:679
 msgid "If enabled, the Setup Wizard item will be included in the plugin admin side navigation."
 msgstr ""
 
@@ -1237,23 +1294,23 @@ msgstr ""
 msgid "coreActivity"
 msgstr ""
 
-#: core/basic/Render.php:29
-#: core/table/Logs.php:964
-msgid "Current Request IP"
-msgstr ""
-
 #: core/basic/Render.php:24
-#: core/table/Logs.php:960
+#: core/table/Logs.php:1120
 msgid "Server IP"
 msgstr ""
 
 #: core/basic/Render.php:25
 #: core/basic/Render.php:30
-#: core/table/Logs.php:1153
+#: core/table/Logs.php:1443
 #: forms/content-dashboard-location.php:12
-#: forms/dialog-data.php:155
-#: forms/dialog-data.php:103
+#: forms/dialog-data.php:117
+#: forms/dialog-data.php:174
 msgid "Unknown"
+msgstr ""
+
+#: core/basic/Render.php:29
+#: core/table/Logs.php:1124
+msgid "Current Request IP"
 msgstr ""
 
 #: core/basic/Wizard.php:184
@@ -1333,8 +1390,8 @@ msgid "404 Not Found Style"
 msgstr ""
 
 #: core/components/Internal.php:36
-#: core/log/Activity.php:131
-#: core/log/Activity.php:346
+#: core/log/Activity.php:146
+#: core/log/Activity.php:366
 msgid "Internal"
 msgstr ""
 
@@ -1357,8 +1414,8 @@ msgid "Weekly Digest"
 msgstr ""
 
 #: core/components/Network.php:25
-#: core/table/Logs.php:185
-#: core/table/Logs.php:732
+#: core/table/Logs.php:233
+#: core/table/Logs.php:818
 msgid "Blog"
 msgstr ""
 
@@ -1475,7 +1532,7 @@ msgid "Transient Deleted"
 msgstr ""
 
 #: core/components/Plugin.php:57
-#: core/log/Activity.php:350
+#: core/log/Activity.php:370
 msgid "Plugins"
 msgstr ""
 
@@ -1688,101 +1745,101 @@ msgstr ""
 msgid "Theme Switched"
 msgstr ""
 
-#: core/components/User.php:126
+#: core/components/User.php:123
 msgid "Users"
 msgstr ""
 
-#: core/components/User.php:132
+#: core/components/User.php:129
 msgid "Login"
 msgstr ""
 
-#: core/components/User.php:135
+#: core/components/User.php:132
 msgid "Logout"
 msgstr ""
 
-#: core/components/User.php:138
+#: core/components/User.php:135
 msgid "Failed Login"
 msgstr ""
 
-#: core/components/User.php:142
+#: core/components/User.php:139
 msgid "Failed Login Cookie"
 msgstr ""
 
-#: core/components/User.php:146
+#: core/components/User.php:143
 msgid "Password Reset"
 msgstr ""
 
-#: core/components/User.php:150
+#: core/components/User.php:147
 msgid "Request Password Reset Invalid"
 msgstr ""
 
-#: core/components/User.php:154
+#: core/components/User.php:151
 msgid "Request Password Reset"
 msgstr ""
 
-#: core/components/User.php:157
+#: core/components/User.php:154
 msgid "Registered"
 msgstr ""
 
-#: core/components/User.php:160
+#: core/components/User.php:157
 msgid "User Deleted"
 msgstr ""
 
-#: core/components/User.php:163
+#: core/components/User.php:160
 msgid "User Role Changed"
 msgstr ""
 
-#: core/components/User.php:166
+#: core/components/User.php:163
 msgid "Edited Password"
 msgstr ""
 
-#: core/components/User.php:169
+#: core/components/User.php:166
 msgid "Edited Email"
 msgstr ""
 
-#: core/components/User.php:172
+#: core/components/User.php:169
 msgid "Edited URL"
 msgstr ""
 
-#: core/components/User.php:175
+#: core/components/User.php:172
 msgid "Edited Display Name"
 msgstr ""
 
-#: core/components/User.php:178
+#: core/components/User.php:175
 msgid "Edited Meta"
 msgstr ""
 
-#: core/components/User.php:181
+#: core/components/User.php:178
 msgid "User Signup"
 msgstr ""
 
-#: core/components/User.php:185
+#: core/components/User.php:182
 msgid "Failed User Signup"
 msgstr ""
 
-#: core/components/User.php:189
+#: core/components/User.php:186
 msgid "Activate User"
 msgstr ""
 
-#: core/components/User.php:193
+#: core/components/User.php:190
 msgid "User Meta Added"
 msgstr ""
 
-#: core/components/User.php:198
+#: core/components/User.php:195
 msgid "User Meta Updated"
 msgstr ""
 
-#: core/components/User.php:203
+#: core/components/User.php:200
 msgid "User Meta Deleted"
 msgstr ""
 
-#: core/components/User.php:340
+#: core/components/User.php:326
 msgid "There is no account with that username or email address."
 msgstr ""
 
 #: core/components/WordPress.php:61
-#: core/log/Activity.php:132
-#: core/log/Activity.php:342
+#: core/log/Activity.php:147
+#: core/log/Activity.php:362
 msgid "WordPress"
 msgstr ""
 
@@ -1818,232 +1875,284 @@ msgstr ""
 msgid "Database Delta Queries"
 msgstr ""
 
-#: core/log/Activity.php:133
-#: core/log/Activity.php:146
-#: core/log/Display.php:231
-#: core/log/Display.php:500
-msgid "Plugin"
+#: core/functions.php:64
+msgid "Data"
 msgstr ""
 
-#: core/log/Activity.php:137
-msgid "Post"
+#: core/functions.php:68
+#: core/table/Logs.php:243
+msgid "Meta"
 msgstr ""
 
-#: core/log/Activity.php:139
-msgid "Attachment"
+#: core/functions.php:72
+msgid "Location"
 msgstr ""
 
-#: core/log/Activity.php:140
-msgid "Term"
-msgstr ""
-
-#: core/log/Activity.php:142
-msgid "Comment"
-msgstr ""
-
-#: core/log/Activity.php:144
-#: core/table/Logs.php:186
-#: core/table/Logs.php:767
-msgid "User"
-msgstr ""
-
-#: core/log/Activity.php:147
-#: core/log/Display.php:208
-#: core/log/Display.php:487
-msgid "Theme"
+#: core/functions.php:76
+#: forms/dialog-data.php:173
+msgid "Device"
 msgstr ""
 
 #: core/log/Activity.php:148
+#: core/log/Activity.php:166
+#: core/log/Display.php:232
+#: core/log/Display.php:501
+msgid "Plugin"
+msgstr ""
+
+#: core/log/Activity.php:157
+msgid "Post"
+msgstr ""
+
+#: core/log/Activity.php:159
+msgid "Attachment"
+msgstr ""
+
+#: core/log/Activity.php:160
+msgid "Term"
+msgstr ""
+
+#: core/log/Activity.php:162
+msgid "Comment"
+msgstr ""
+
+#: core/log/Activity.php:164
+#: core/table/Logs.php:234
+#: core/table/Logs.php:853
+msgid "User"
+msgstr ""
+
+#: core/log/Activity.php:167
+#: core/log/Display.php:209
+#: core/log/Display.php:488
+msgid "Theme"
+msgstr ""
+
+#: core/log/Activity.php:168
 msgid "Cron"
 msgstr ""
 
-#: core/log/Activity.php:149
+#: core/log/Activity.php:169
 msgid "Option"
 msgstr ""
 
-#: core/log/Activity.php:150
+#: core/log/Activity.php:170
 msgid "Site Meta"
 msgstr ""
 
-#: core/log/Activity.php:151
+#: core/log/Activity.php:171
 msgid "Transient"
 msgstr ""
 
-#: core/log/Activity.php:152
+#: core/log/Activity.php:172
 msgid "Notification"
 msgstr ""
 
-#: core/log/Activity.php:153
+#: core/log/Activity.php:173
 msgid "REST Route"
 msgstr ""
 
-#: core/log/Display.php:205
-#: core/log/Display.php:484
+#: core/log/Display.php:206
+#: core/log/Display.php:485
 msgid "Unknown Theme"
 msgstr ""
 
-#: core/log/Display.php:228
-#: core/log/Display.php:498
-msgid "Unknown Plugin"
-msgstr ""
-
-#: core/log/Display.php:250
-#: core/log/Display.php:510
-msgid "Unknown Notification Type"
-msgstr ""
-
-#: core/log/Display.php:301
-#: core/log/Display.php:564
-msgid "KEY"
-msgstr ""
-
-#: core/log/Display.php:305
-msgid "Post: %1$s &middot; %2$s<br/>Post Type: %3$s"
-msgstr ""
-
-#: core/log/Display.php:322
-msgid "ID: %1$s &middot; Post: %2$s<br/>Post Type: %3$s"
-msgstr ""
-
-#: core/log/Display.php:324
-#: core/log/Display.php:350
-#: core/log/Display.php:369
-#: core/log/Display.php:387
-#: core/log/Display.php:407
-#: core/log/Display.php:440
-#: core/log/Display.php:455
-#: core/log/Display.php:472
-#: core/log/Display.php:551
-#: core/log/Display.php:594
-#: core/log/Display.php:613
-#: core/log/Display.php:631
-#: core/log/Display.php:650
-#: core/log/Display.php:672
-#: core/log/Display.php:687
-#: core/log/Display.php:704
-msgid "MISSING"
-msgstr ""
-
-#: core/log/Display.php:344
-msgid "ID: %1$s &middot; Author: %2$s<br/>Post: %3$s"
-msgstr ""
-
-#: core/log/Display.php:347
-msgid "ID: %1$s &middot; Author: %2$s<br/>Post: MISSING"
-msgstr ""
-
-#: core/log/Display.php:367
-msgid "ID: %1$s &middot; MIME/Type: %2$s<br/>Name: %3$s"
-msgstr ""
-
-#: core/log/Display.php:385
-#: core/log/Display.php:405
-msgid "ID: %1$s &middot; Slug: %2$s<br/>Name: %3$s"
-msgstr ""
-
-#: core/log/Display.php:390
-#: core/log/Display.php:410
-#: core/log/Display.php:424
-#: core/log/Display.php:428
-#: core/log/Display.php:634
-#: core/log/Display.php:653
-#: core/log/Display.php:660
-#: core/table/Events.php:95
-#: core/table/Logs.php:184
-msgid "ID"
-msgstr ""
-
-#: core/log/Display.php:438
-#: core/log/Display.php:453
-msgid "ID: %1$s<br/>Post: %2$s"
-msgstr ""
-
-#: core/log/Display.php:470
-msgid "ID: %1$s &middot; Term: %2$s<br/>Taxonomy: %3$s"
-msgstr ""
-
-#: core/log/Display.php:549
-msgid "ID: %1$s &middot; Post: %2$s%3$sPost Type: %4$s"
-msgstr ""
-
-#: core/log/Display.php:568
-msgid " &middot; Post: %1$s &middot; %2$s%3$sPost Type: %4$s"
-msgstr ""
-
-#: core/log/Display.php:588
-msgid "ID: %1$s &middot; Author: %2$s%3$sPost: %4$s"
-msgstr ""
-
-#: core/log/Display.php:591
-msgid "ID: %1$s &middot; Author: %2$s%3$sPost: MISSING"
-msgstr ""
-
-#: core/log/Display.php:611
-msgid "ID: %1$s &middot; MIME/Type: %2$s%3$sName: %4$s"
-msgstr ""
-
-#: core/log/Display.php:629
-msgid "ID: %1$s &middot; Slug: %2$s%3$sName: %4$s"
-msgstr ""
-
-#: core/log/Display.php:648
-msgid "ID: %1$s · Slug: %2$s%3$sName: %4$s"
-msgstr ""
-
-#: core/log/Display.php:670
-#: core/log/Display.php:685
-msgid "ID: %1$s%2$sPost: %3$s"
-msgstr ""
-
-#: core/log/Display.php:702
-msgid "ID: %1$s &middot; Term: %2$s%3$sTaxonomy: %4$s"
-msgstr ""
-
-#: core/log/Display.php:210
+#: core/log/Display.php:211
 msgid "Directory"
 msgstr ""
 
-#: core/log/Display.php:213
-#: core/log/Display.php:235
+#: core/log/Display.php:214
+#: core/log/Display.php:236
 #: forms/content-about-minor.php:14
 #: forms/content-about-minor.php:18
 #: forms/content-about-minor.php:22
 #: forms/content-about-minor.php:26
-#: forms/content-about-minor.php:30
-#: forms/content-about-minor.php:34
-#: forms/content-about-minor.php:38
 msgid "Version"
 msgstr ""
 
-#: core/log/Display.php:217
-#: core/log/Display.php:239
+#: core/log/Display.php:218
+#: core/log/Display.php:240
 msgid "New Version"
 msgstr ""
 
-#: core/log/Display.php:232
+#: core/log/Display.php:229
+#: core/log/Display.php:499
+msgid "Unknown Plugin"
+msgstr ""
+
+#: core/log/Display.php:233
 msgid "File"
 msgstr ""
 
-#: core/log/Display.php:257
+#: core/log/Display.php:251
+#: core/log/Display.php:511
+msgid "Unknown Notification Type"
+msgstr ""
+
+#: core/log/Display.php:258
 #: core/table/Events.php:98
 msgid "Source"
 msgstr ""
 
-#: core/log/Display.php:258
-#: forms/dialog-data.php:141
+#: core/log/Display.php:259
+#: forms/dialog-data.php:160
 msgid "Name"
 msgstr ""
 
-#: core/log/Display.php:270
-#: core/log/Display.php:522
+#: core/log/Display.php:271
+#: core/log/Display.php:523
 msgid "Invalid"
 msgstr ""
 
-#: core/log/Display.php:277
-#: core/log/Display.php:529
-#: core/table/Logs.php:765
-#: core/table/Logs.php:995
+#: core/log/Display.php:278
+#: core/log/Display.php:530
+#: core/table/Logs.php:851
+#: core/table/Logs.php:1169
 msgid "Not Found"
+msgstr ""
+
+#: core/log/Display.php:302
+#: core/log/Display.php:565
+msgid "KEY"
+msgstr ""
+
+#. translators: 1: Post ID, 2: Post Type.
+#: core/log/Display.php:306
+#, php-format
+msgid "Post: %1$s &middot; %2$s<br/>Post Type: %3$s"
+msgstr ""
+
+#. translators: Display log post information. %1$s: Post ID. %2$s: Post Name and Link. %1$s: Post Type.
+#: core/log/Display.php:323
+#, php-format
+msgid "ID: %1$s &middot; Post: %2$s<br/>Post Type: %3$s"
+msgstr ""
+
+#: core/log/Display.php:325
+#: core/log/Display.php:351
+#: core/log/Display.php:370
+#: core/log/Display.php:388
+#: core/log/Display.php:408
+#: core/log/Display.php:441
+#: core/log/Display.php:456
+#: core/log/Display.php:473
+#: core/log/Display.php:552
+#: core/log/Display.php:595
+#: core/log/Display.php:614
+#: core/log/Display.php:632
+#: core/log/Display.php:651
+#: core/log/Display.php:673
+#: core/log/Display.php:688
+#: core/log/Display.php:705
+msgid "MISSING"
+msgstr ""
+
+#. translators: Display log comment information. %1$s: Comment ID and Link. %2$s: Author. %3$s: Post Name and Link.
+#: core/log/Display.php:345
+#, php-format
+msgid "ID: %1$s &middot; Author: %2$s<br/>Post: %3$s"
+msgstr ""
+
+#. translators: Display log comment information for missing post. %1$s: Comment ID and Link. %2$s: Author.
+#: core/log/Display.php:348
+#, php-format
+msgid "ID: %1$s &middot; Author: %2$s<br/>Post: MISSING"
+msgstr ""
+
+#. translators: Display log attachment information. %1$s: Attachment ID. %2$s: MIME Type. %3$s: File Name and Link.
+#: core/log/Display.php:368
+#, php-format
+msgid "ID: %1$s &middot; MIME/Type: %2$s<br/>Name: %3$s"
+msgstr ""
+
+#. translators: Display log BuddyPress Group information. %1$s: Group ID. %2$s: Group Slug. %3$s: Group Name and Link.
+#. translators: Display log GravityForm Form information. %1$s: Form ID. %2$s: Form Slug. %3$s: Form Name and Link.
+#: core/log/Display.php:386
+#: core/log/Display.php:406
+#, php-format
+msgid "ID: %1$s &middot; Slug: %2$s<br/>Name: %3$s"
+msgstr ""
+
+#: core/log/Display.php:391
+#: core/log/Display.php:411
+#: core/log/Display.php:425
+#: core/log/Display.php:429
+#: core/log/Display.php:635
+#: core/log/Display.php:654
+#: core/log/Display.php:661
+#: core/table/Events.php:95
+#: core/table/Logs.php:232
+msgid "ID"
+msgstr ""
+
+#. translators: Display log Forminator Form information. %1$s: Form ID. %2$s: Form Post and Link.
+#. translators: Display log CF7 Form information. %1$s: Form ID. %2$s: Form Post and Link.
+#: core/log/Display.php:439
+#: core/log/Display.php:454
+#, php-format
+msgid "ID: %1$s<br/>Post: %2$s"
+msgstr ""
+
+#. translators: Display log Term information. %1$s: Term ID. %2$s: Term Name and Link. %3$s: Taxonomy Name.
+#: core/log/Display.php:471
+#, php-format
+msgid "ID: %1$s &middot; Term: %2$s<br/>Taxonomy: %3$s"
+msgstr ""
+
+#. translators: Display brief log Post information. %1$s: Post ID. %2$s: Term Name. %3$s: Divider Dot. %4$s: Post Type.
+#: core/log/Display.php:550
+#, php-format
+msgid "ID: %1$s &middot; Post: %2$s%3$sPost Type: %4$s"
+msgstr ""
+
+#. translators: 1: Post ID, 2: Post Type.
+#: core/log/Display.php:569
+#, php-format
+msgid " &middot; Post: %1$s &middot; %2$s%3$sPost Type: %4$s"
+msgstr ""
+
+#. translators: Display brief log Comment information. %1$s: Comment ID. %2$s: Comment Author. %3$s: Divider Dot. %4$s: Post Name.
+#: core/log/Display.php:589
+#, php-format
+msgid "ID: %1$s &middot; Author: %2$s%3$sPost: %4$s"
+msgstr ""
+
+#. translators: Display brief log Comment information for missing post. %1$s: Comment ID. %2$s: Comment Author. %3$s: Divider Dot.
+#: core/log/Display.php:592
+#, php-format
+msgid "ID: %1$s &middot; Author: %2$s%3$sPost: MISSING"
+msgstr ""
+
+#. translators: Display brief log Attachment information. %1$s: Attachment ID. %2$s: MIME Type. %3$s: Divider Dot. %4$s: File Name.
+#: core/log/Display.php:612
+#, php-format
+msgid "ID: %1$s &middot; MIME/Type: %2$s%3$sName: %4$s"
+msgstr ""
+
+#. translators: Display brief log BuddyPress Group information. %1$s: Group ID. %2$s: Group Slug. %3$s: Divider Dot. %4$s: Group Name.
+#: core/log/Display.php:630
+#, php-format
+msgid "ID: %1$s &middot; Slug: %2$s%3$sName: %4$s"
+msgstr ""
+
+#. translators: Display brief log GravityForms Form information. %1$s: Form ID. %2$s: Form Slug. %3$s: Divider Dot. %4$s: Form Name.
+#: core/log/Display.php:649
+#, php-format
+msgid "ID: %1$s · Slug: %2$s%3$sName: %4$s"
+msgstr ""
+
+#. translators: Display brief log Forminator Form information. %1$s: Form ID. %2$s: Divider Dot. %3$s: Form Post Name.
+#. translators: Display brief log CF7 Form information. %1$s: Form ID. %2$s: Divider Dot. %3$s: Form Post Name.
+#: core/log/Display.php:671
+#: core/log/Display.php:686
+#, php-format
+msgid "ID: %1$s%2$sPost: %3$s"
+msgstr ""
+
+#. translators: Display brief log Term information. %1$s: Term ID. %2$s: Term Name. %3$s: Divider Dot. %4$s: Term Taxonomy.
+#: core/log/Display.php:703
+#, php-format
+msgid "ID: %1$s &middot; Term: %2$s%3$sTaxonomy: %4$s"
 msgstr ""
 
 #: core/log/GEO.php:1159
@@ -2297,20 +2406,20 @@ msgid "WooCommerce"
 msgstr ""
 
 #: core/table/Events.php:97
-#: forms/dialog-data.php:138
+#: forms/dialog-data.php:157
 msgid "Category"
 msgstr ""
 
 #: core/table/Events.php:99
-#: core/table/Logs.php:187
-#: core/table/Logs.php:711
+#: core/table/Logs.php:235
+#: core/table/Logs.php:797
 #: forms/dialog-data.php:17
 msgid "Component"
 msgstr ""
 
 #: core/table/Events.php:100
-#: core/table/Logs.php:188
-#: core/table/Logs.php:722
+#: core/table/Logs.php:236
+#: core/table/Logs.php:808
 #: forms/dialog-data.php:18
 msgid "Event"
 msgstr ""
@@ -2334,14 +2443,14 @@ msgid "All Categories"
 msgstr ""
 
 #: core/table/Events.php:143
-#: core/table/Logs.php:536
+#: core/table/Logs.php:622
 msgid "All Components"
 msgstr ""
 
 #: core/table/Events.php:148
 #: core/table/Events.php:204
 #: core/table/Events.php:219
-#: core/table/Logs.php:604
+#: core/table/Logs.php:690
 msgid "Filter"
 msgstr ""
 
@@ -2383,13 +2492,24 @@ msgstr ""
 msgid "Disable Weekly Notifications"
 msgstr ""
 
+#: core/table/Events.php:205
+#: core/table/Events.php:220
+#: core/table/Logs.php:1004
+msgid "View"
+msgstr ""
+
+#: core/table/Events.php:206
+#: core/table/Events.php:221
+msgid "Clean Up"
+msgstr ""
+
 #: core/table/Events.php:234
-#: forms/dialog-data.php:134
+#: forms/dialog-data.php:153
 msgid "Yes"
 msgstr ""
 
 #: core/table/Events.php:234
-#: forms/dialog-data.php:134
+#: forms/dialog-data.php:153
 msgid "No"
 msgstr ""
 
@@ -2413,187 +2533,159 @@ msgstr ""
 msgid "Enable Event"
 msgstr ""
 
-#: core/table/Events.php:205
-#: core/table/Events.php:220
-#: core/table/Logs.php:886
-msgid "View"
-msgstr ""
-
-#: core/table/Events.php:206
-#: core/table/Events.php:221
-msgid "Clean Up"
-msgstr ""
-
-#: core/table/Logs.php:189
-#: core/table/Logs.php:694
+#: core/table/Logs.php:237
+#: core/table/Logs.php:780
 #: forms/dialog-data.php:19
 msgid "Context"
 msgstr ""
 
-#: core/table/Logs.php:191
+#: core/table/Logs.php:239
 #: forms/dialog-data.php:21
 msgid "Protocol"
 msgstr ""
 
-#: core/table/Logs.php:192
+#: core/table/Logs.php:240
 #: forms/dialog-data.php:26
 msgid "Request"
 msgstr ""
 
-#: core/table/Logs.php:193
-#: core/table/Logs.php:683
+#: core/table/Logs.php:241
+#: core/table/Logs.php:769
 msgid "Object Type"
 msgstr ""
 
-#: core/table/Logs.php:194
+#: core/table/Logs.php:242
 #: forms/dialog-data.php:23
 msgid "Object"
 msgstr ""
 
-#: core/table/Logs.php:195
-#: core/functions.php:63
-msgid "Meta"
-msgstr ""
-
-#: core/table/Logs.php:197
+#: core/table/Logs.php:245
 msgid "Detection"
 msgstr ""
 
-#: core/table/Logs.php:198
+#: core/table/Logs.php:246
 msgid "Logged"
 msgstr ""
 
-#: core/table/Logs.php:544
-msgid "All Events"
-msgstr ""
-
-#: core/table/Logs.php:552
-msgid "All Contexts"
-msgstr ""
-
-#: core/table/Logs.php:553
-#: core/table/Logs.php:691
-msgid "Normal"
-msgstr ""
-
-#: core/table/Logs.php:567
-msgid "All Countries"
-msgstr ""
-
-#: core/table/Logs.php:574
-msgid "All Methods"
-msgstr ""
-
-#: core/table/Logs.php:590
-msgid "All Object Types"
-msgstr ""
-
-#: core/table/Logs.php:613
-msgid "Localhost or Private"
-msgstr ""
-
-#: core/table/Logs.php:664
-msgid "All Logs"
-msgstr ""
-
-#: core/table/Logs.php:800
-msgid "Delete"
-msgstr ""
-
-#: core/table/Logs.php:901
-msgid "Go"
-msgstr ""
-
-#: core/table/Logs.php:932
-msgid "IP Logs"
-msgstr ""
-
-#: core/table/Logs.php:936
-msgid "Who Is"
-msgstr ""
-
-#: core/table/Logs.php:940
-msgid "Country Logs"
-msgstr ""
-
-#: core/table/Logs.php:1050
-msgid "Type Logs"
-msgstr ""
-
-#: core/table/Logs.php:1062
-msgid "Object Logs"
-msgstr ""
-
-#: core/table/Logs.php:1067
-msgid "Do Not Log"
-msgstr ""
-
-#: core/table/Logs.php:1077
-msgid "on exception list"
-msgstr ""
-
-#: core/table/Logs.php:1145
-#: core/table/Logs.php:956
-#: forms/dialog-data.php:133
-msgid "Bot"
-msgstr ""
-
-#: core/table/Logs.php:199
-#: core/table/Logs.php:199
+#: core/table/Logs.php:247
 msgid "Toggle Meta"
 msgstr ""
 
-#: core/table/Logs.php:1172
-msgid "Show Log Meta Data"
+#: core/table/Logs.php:630
+msgid "All Events"
 msgstr ""
 
-#: core/table/Logs.php:702
+#: core/table/Logs.php:638
+msgid "All Contexts"
+msgstr ""
+
+#: core/table/Logs.php:639
+#: core/table/Logs.php:777
+msgid "Normal"
+msgstr ""
+
+#: core/table/Logs.php:653
+msgid "All Countries"
+msgstr ""
+
+#: core/table/Logs.php:660
+msgid "All Methods"
+msgstr ""
+
+#: core/table/Logs.php:676
+msgid "All Object Types"
+msgstr ""
+
+#: core/table/Logs.php:699
+msgid "Localhost or Private"
+msgstr ""
+
+#: core/table/Logs.php:750
+msgid "All Logs"
+msgstr ""
+
+#: core/table/Logs.php:788
 msgid "Request Method"
 msgstr ""
 
-#: core/table/Logs.php:758
-#: forms/dialog-data.php:98
+#: core/table/Logs.php:844
+#: forms/dialog-data.php:112
 msgid "Country"
 msgstr ""
 
-#: core/table/Logs.php:783
+#: core/table/Logs.php:869
 msgid "Live Refresh"
 msgstr ""
 
-#: core/table/Logs.php:820
+#: core/table/Logs.php:886
+msgid "Delete"
+msgstr ""
+
+#: core/table/Logs.php:913
 msgid "protocol"
 msgstr ""
 
-#: core/table/Logs.php:824
+#: core/table/Logs.php:917
 msgid "request"
 msgstr ""
 
-#: core/table/Logs.php:984
+#: core/table/Logs.php:1033
+msgid "Go"
+msgstr ""
+
+#: core/table/Logs.php:1092
+msgid "IP Logs"
+msgstr ""
+
+#: core/table/Logs.php:1096
+msgid "Who Is"
+msgstr ""
+
+#: core/table/Logs.php:1100
+msgid "Country Logs"
+msgstr ""
+
+#: core/table/Logs.php:1116
+#: core/table/Logs.php:1435
+#: forms/dialog-data.php:152
+msgid "Bot"
+msgstr ""
+
+#: core/table/Logs.php:1158
 msgid "Not a User"
 msgstr ""
 
-#: core/table/Logs.php:999
+#: core/table/Logs.php:1173
 msgid "Edit"
 msgstr ""
 
-#: core/functions.php:59
-msgid "Data"
+#: core/table/Logs.php:1266
+msgid "Type Logs"
 msgstr ""
 
-#: core/functions.php:67
-msgid "Location"
+#: core/table/Logs.php:1279
+msgid "Object Logs"
 msgstr ""
 
-#: core/functions.php:71
-#: forms/dialog-data.php:154
-msgid "Device"
+#: core/table/Logs.php:1286
+msgid "Do Not Log"
+msgstr ""
+
+#: core/table/Logs.php:1311
+msgid "on exception list"
+msgstr ""
+
+#: core/table/Logs.php:1476
+msgid "Show Log Meta Data"
 msgstr ""
 
 #: forms/content-about-minor.php:12
 msgid "Maintenance and Security Releases"
 msgstr ""
 
-#: forms/content-about-minor.php:45
+#. translators: Changelog subpanel information. %s: Subpanel URL.
+#: forms/content-about-minor.php:33
+#, php-format
 msgid "For more information, see <a href='%s'>the changelog</a>."
 msgstr ""
 
@@ -2627,6 +2719,10 @@ msgstr ""
 
 #: forms/content-dashboard-database.php:24
 msgid "Oldest Entry Day"
+msgstr ""
+
+#: forms/content-dashboard-database.php:27
+msgid "days"
 msgstr ""
 
 #: forms/content-dashboard-database.php:27
@@ -2667,10 +2763,6 @@ msgstr ""
 
 #: forms/content-dashboard-database.php:54
 msgid "History Statistics"
-msgstr ""
-
-#: forms/content-dashboard-database.php:27
-msgid "days"
 msgstr ""
 
 #: forms/content-dashboard-location.php:20
@@ -3059,27 +3151,27 @@ msgstr ""
 msgid "Blog URL"
 msgstr ""
 
-#: forms/dialog-data.php:100
+#: forms/dialog-data.php:114
 msgid "Continent"
 msgstr ""
 
-#: forms/dialog-data.php:104
+#: forms/dialog-data.php:118
 msgid "Localhost IP"
 msgstr ""
 
-#: forms/dialog-data.php:145
+#: forms/dialog-data.php:164
 msgid "OS"
 msgstr ""
 
-#: forms/dialog-data.php:150
+#: forms/dialog-data.php:169
 msgid "Client"
 msgstr ""
 
-#: forms/dialog-data.php:158
+#: forms/dialog-data.php:177
 msgid "Brand"
 msgstr ""
 
-#: forms/dialog-data.php:163
+#: forms/dialog-data.php:182
 msgid "Model"
 msgstr ""
 
@@ -3118,4 +3210,3 @@ msgstr ""
 #: forms/setup-database.php:36
 msgid "OK"
 msgstr ""
-

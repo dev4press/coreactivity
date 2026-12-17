@@ -2,7 +2,7 @@
 
 namespace Dev4Press\Plugin\CoreActivity\Basic;
 
-use Dev4Press\v55\Core\Plugins\Settings as BaseSettings;
+use Dev4Press\v56\Core\Plugins\Settings as BaseSettings;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
@@ -103,6 +103,8 @@ class Settings extends BaseSettings {
 				'js\.map$',
 				'css\.map$',
 			),
+			'rest_api_log_body'                       => false,
+			'rest_api_log_query_params'               => true,
 			'rest_api_skip_own_server_read'           => true,
 		),
 		'notifications' => array(

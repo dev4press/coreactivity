@@ -1,8 +1,8 @@
 <?php
 
 use Dev4Press\Plugin\CoreActivity\Admin\Settings;
-use Dev4Press\v55\Core\Options\Render;
-use function Dev4Press\v55\Functions\panel;
+use Dev4Press\v56\Core\Options\Render;
+use function Dev4Press\v56\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -23,7 +23,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     $options = Settings::instance();
     $groups  = $options->tools_cleanup();
 
-    Render::instance( 'coreactivity', panel()->a()->plugin_prefix )->prepare( 'tools-cleanup', $groups )->render();
+    Render::i( 'coreactivity', panel()->a()->plugin_prefix )->prepare( 'tools-cleanup', $groups )->render();
 
     ?>
 </div>

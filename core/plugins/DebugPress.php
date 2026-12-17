@@ -151,6 +151,13 @@ class DebugPress extends Plugin {
 	public function event_admin_ajax_call( $call ) {
 		$ajax_call = $call['ajax-action-call'];
 
+		/**
+		 * Filters whether to log an AJAX request reported by DebugPress.
+		 *
+		 * @param bool $active Whether to log the request.
+		 * @param string $ajax_call The AJAX action name.
+		 * @param array $call The request data captured by DebugPress.
+		 */
 		if ( apply_filters( 'coreactivity_debugpress_ajax_call_log_active', $ajax_call !== 'coreactivity_live_logs', $ajax_call, $call ) ) {
 			$this->log( 'admin-ajax-call', array(), $call );
 		}

@@ -1,6 +1,6 @@
 <?php
 
-use Dev4Press\v55\Core\UI\Icons;
+use Dev4Press\v56\Core\UI\Icons;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -59,6 +59,9 @@ $_tabs = coreactivity_view_dialog_tabs();
     </div>
     <?php
 
+    /**
+     * Fires inside the markup for the Logs panel dialogs.
+     */
     do_action( 'coreactivity_dialog_logs' );
 
     ?>

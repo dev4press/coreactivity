@@ -1,7 +1,7 @@
 <?php
 
-use Dev4Press\v55\Core\Quick\KSES;
-use function Dev4Press\v55\Functions\panel;
+use Dev4Press\v56\Core\Quick\KSES;
+use function Dev4Press\v56\Functions\panel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -10,6 +10,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <div class="d4p-about-minor">
     <h3><?php esc_html_e( 'Maintenance and Security Releases', 'coreactivity' ); ?></h3>
+    <p>
+        <strong><?php esc_html_e( 'Version', 'coreactivity' ); ?> <span>3.2</span></strong> &minus;
+        Dev4Press Library Updated. Third party libraries updated. Various fixes.
+    </p>
     <p>
         <strong><?php esc_html_e( 'Version', 'coreactivity' ); ?> <span>3.1.1</span></strong> &minus;
         Various small improvements.

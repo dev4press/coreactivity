@@ -1,0 +1,25 @@
+<!-- post-title: coreactivity_tracking_ready -->
+
+<!-- wp:gdkob/source {"type":"action","show_code_line":false,"hide_arguments":false,"arguments_show":true,"returns_show":false,"hide_default":true} -->
+<div class="wp-block-gdkob-source gdkob-source gdkob-source-action"><div class="gdkob-source-inner"><div class="_definition"><h5 class="_title">Definition</h5><div class="_format"><span class="_prefix">do_action( </span><span class="_wrapper">&quot;</span><span class="_name">coreactivity_tracking_ready</span><span class="_wrapper">&quot;</span><span class="_divider">, </span><span class="_attributes">$this</span><span class="_suffix"> );</span></div></div><div class="_arguments"><h5 class="_title">Arguments</h5><div class="_header"><div class="_inner"><div class="_element _el-argument">Name</div><div class="_element _el-type">Type</div><div class="_element _el-description">Description</div></div></div><div class="_the-list">
+<!-- wp:gdkob/argument {"hide_default":true} -->
+<div class="wp-block-gdkob-argument gdkob-source-argument"><div class="_inner"><div class="_element _el-argument">$this</div><div class="_element _el-type">mixed</div><div class="_element _el-description">Value passed to the callback in this position.</div></div></div>
+<!-- /wp:gdkob/argument -->
+</div></div></div></div>
+<!-- /wp:gdkob/source -->
+
+<!-- wp:paragraph -->
+<p>Runs after component and event registration and after the registration statistics are computed. CoreActivity components attach callbacks here to initialize their tracking and register their WordPress hooks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fires in prepare() in core/log/Activity.php. This hook is called at line 126 in the current plugin source.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The call in the plugin source shows the argument order and the value supplied at this point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:code -->
+<pre class="wp-block-code"><code>do_action( &#x27;coreactivity_tracking_ready&#x27;, $this );</code></pre>
+<!-- /wp:code -->

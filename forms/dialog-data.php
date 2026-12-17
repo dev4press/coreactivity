@@ -54,6 +54,11 @@ function _coreactivity_dialog_tab_info( $item ) {
 
     echo '<div class="coreactivity-popup-tab-actions">';
 
+    /**
+     * Fires while rendering the Data tab of the log entry dialog.
+     *
+     * @param object $item The current log entry.
+     */
     do_action( 'coreactivity_logs_dialog_info', $item );
 
     echo '</div>';
@@ -86,6 +91,11 @@ function _coreactivity_dialog_tab_meta( $item ) {
     echo '</dl>';
     echo '<div class="coreactivity-popup-tab-actions">';
 
+    /**
+     * Fires while rendering the Meta tab of the log entry dialog.
+     *
+     * @param object $item The current log entry.
+     */
     do_action( 'coreactivity_logs_dialog_meta', $item );
 
     echo '</div>';
@@ -122,6 +132,11 @@ function _coreactivity_dialog_tab_location( $item ) {
     if ( ! empty( $item->country_code ) ) {
         echo '<div class="coreactivity-popup-tab-actions">';
 
+        /**
+         * Fires while rendering the Location tab of the log entry dialog.
+         *
+         * @param object $item The current log entry.
+         */
         do_action( 'coreactivity_logs_dialog_location', $item );
 
         echo '</div>';
@@ -174,6 +189,11 @@ function _coreactivity_dialog_tab_device( $item ) {
 
     echo '<div class="coreactivity-popup-tab-actions">';
 
+    /**
+     * Fires while rendering the Device tab of the log entry dialog.
+     *
+     * @param object $item The current log entry.
+     */
     do_action( 'coreactivity_logs_dialog_device', $item );
 
     echo '</div>';
@@ -187,6 +207,11 @@ function _coreactivity_dialog_tab_device( $item ) {
 
     foreach ( $_items as $item ) {
         foreach ( array_keys( $_tabs ) as $_tab ) {
+            /**
+             * Filters the renderer for a custom log dialog tab. The suffix is the tab slug.
+             *
+             * @param callable|string $callback The callback to render the tab for the current log entry.
+             */
             $fnc = apply_filters( 'coreactivity_dialog_item_data_callback_' . $_tab, '_coreactivity_dialog_tab_' . $_tab );
 
             if ( is_callable( $fnc ) ) {

@@ -47,13 +47,18 @@ function coreactivity_print_array( $input ) : string {
 	$render = array();
 
 	foreach ( $input as $key => $value ) {
-		$render[] = $key . ': ' . esc_html( is_scalar( $value ) ? $value : esc_html( wp_json_encode( $value ) ) );
+		$render[] = esc_html( $key ) . ': ' . esc_html( is_scalar( $value ) ? $value : wp_json_encode( $value ) );
 	}
 
 	return join( '<br/>', $render );
 }
 
 function coreactivity_view_dialog_tabs() : array {
+	/**
+	 * Filters the tabs in the log entry dialog.
+	 *
+	 * @param array $tabs Tab definitions keyed by slug, each with a label and icon.
+	 */
 	return apply_filters( 'coreactivity_log_dialog_tabs', array(
 		'info'     => array(
 			'label' => __( 'Data', 'coreactivity' ),
